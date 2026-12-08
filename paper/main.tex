@@ -1,0 +1,671 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!60!black]{hyperref}
+
+\geometry{margin=2.3cm}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\Ort}{\mathrm{O}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\Wg}{\mathrm{Wg}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+
+\title{\bfseries Hadamard-Parity Obstructions, Exact Quaternionic $\SO(3)$ Ceilings,\\
+Combinatorial Weighing-Matrix Gates, and Weingarten Laws\\
+for Unitary Stabilizer Magic}
+
+\author{Lluis Eriksson\\[4pt]
+\small Independent Researcher, Eriksson Lab\\
+\small \texttt{https://airr.science}}
+
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish an exact algebraic and combinatorial theory of unitary gate magic measured by the $2$-stabilizer R\'enyi entropy $M_2(U) = -\log_2 \Xi_{d^2}(U)$ of the normalized Choi state $(U \otimes I)\ket{\Phi_d^+}$, where $\Xi_{d^2}(U) = d^{-2}(1 + \|R_U\|_4^4)$ and $R_U$ is the $(d^2-1)\times(d^2-1)$ non-identity Pauli or Weyl--Heisenberg transfer matrix. For $n$-qubit gates ($d=2^n$), $R_U \in \SO(4^n-1)$ is real orthogonal of order $N = 4^n-1 \equiv 3 \pmod 4$, preventing saturation of the naive Cauchy--Schwarz floor $\|R\|_4^4 \ge 1$ (which requires a real Hadamard matrix of order $N$).
+
+Our main results are fourfold. First, via a quaternionic $S_4$-symmetric polynomial identity $\|O(q)\|_4^4 = 3 - 16 e_2 + 64 e_2^2 - 96 e_3 + 768 e_4$ and an explicit seven-square positive-integer decomposition on the ordered simplex cone, we prove unconditionally that $\min_{O \in \Ort(3)} \|O\|_4^4 = \frac{11}{9}$ and $\max_{U \in \U(2)} M_2(U) = \log_2(9/5)$, classifying all global extremizers into the single Clifford double coset $\Cl_1 U_\star \Cl_1$ of the Hermitian magic reflection $U_\star = (X+Y+Z)/\sqrt{3}$. Second, combining sign-matrix splitting, odd-parity and Mantel triangle-free Gram-matrix defects, and Mirsky's singular-value inequality, we prove an unconditional $\Theta(1/N)$ lower bound on $\min_{O \in \Ort(N)} \|O\|_4^4 - 1$ for every $N \not\equiv 0 \pmod 4$ ($N \ge 3$), yielding a universal $n$-qubit gate-magic ceiling strictly below $2n-1$ for all $n \ge 1$, matched at order $\Theta(1/N)$ by explicit orthogonal constructions from Hadamard $2$-designs $(4s^2-1, 2s^2-1, s^2-1)$, symmetric conference matrices, and finite projective planes $\PG(2,q)$. Third, we construct an explicit one-line two-qubit gate $U_{15,9} = (2\sqrt{6})^{-1}\bigl(3 I\otimes I + I\otimes S + i S\otimes(I-S)\bigr) \in \SU(4)$ ($S = X+Y+Z$) whose scaled transfer matrix $W_{15,9} = 3 R_{U_{15,9}}$ is an exact combinatorial weighing matrix $W(15,9)$ achieving $\|R_{U_{15,9}}\|_4^4 = \frac{5}{3}$, $\Xi_{16}(U_{15,9}) = \frac{1}{6}$, and $M_2(U_{15,9}) = \log_2 6$; this establishes an unconditional superadditive entangling magic surplus of $\log_2(50/27) \approx +0.889$ bits over all product two-qubit gates (extended to $\log_2(125/54) \approx +1.211$ bits on three qubits via an exact chain gate achieving $\Xi_{64} = \frac{2}{27}$) together with an exact Clifford-orbit Makhlin dichotomy. Fourth, we prove a sharp universal diagonal-gate barrier $\|R_U\|_4^4 \ge 2(d-1)$ saturated by all canonical third-level Clifford-hierarchy diagonal gates ($T$, qutrit $T_3$, $\mathrm{CS}$, and prime cubic phase $U_3$), an exact depth-$2$ cubic--QFT law $\|R_{U_3 F_p U_3}\|_4^4 = 3 - 4/p + 1/p^2$ for all primes $p \ge 5$, and exact Collins--\'Sniady Weingarten Haar laws exhibiting exact $O(d^{-2})$ cancellation: $\E[\|R_U\|_4^4] = 3 + 24/\bigl(d^2(d^2-9)\bigr)$ for $n$-qubit Paulis ($d=2^n \ge 4$) and $2 + 6/\bigl(d^2(d^2-4)\bigr)$ for odd-$d$ Weyl--Heisenberg systems ($d \ge 3$). All algebraic theorems are formally verified in standalone zero-import Lean~4.36.0 (32 theorems, zero \texttt{sorry}, zero \texttt{Classical.choice}) and an AST-audited zero-float exact-$\Q$ and cyclotomic verification suite.
+\end{abstract}
+
+\section{Introduction}
+Non-stabilizerness, or quantum ``magic,'' is the essential resource separating universal fault-tolerant quantum computation from classically simulable Clifford circuits~\cite{Bravyi2005,Veitch2014,Howard2017}. Among operational magic monotones, the $2$-stabilizer R\'enyi entropy (SRE) introduced by Leone, Oliviero, and Hamma~\cite{Leone2022} and proven to be a genuine resource monotone in~\cite{Leone2024} stands out for its analytic tractability, direct relation to Pauli moments, and experimental measurability. For a unitary gate $U \in \U(d)$ acting on a $d$-dimensional Hilbert space (either $n$ qubits with $d = 2^n$ and the Hermitian Pauli basis, or a $d$-level qudit with the discrete Weyl--Heisenberg basis~\cite{Gross2006}), the gate's stabilizer magic is naturally quantified via its normalized Choi state $\ket{\Phi_U} = (U \otimes I)\ket{\Phi_d^+}$~\cite{Wang2019,Leone2022}:
+\begin{equation}\label{eq:gate-magic-def}
+  M_2(U) \coloneqq M_2(\ket{\Phi_U}) = -\log_2 \Xi_{d^2}(U), \qquad
+  \Xi_{d^2}(U) = \frac{1 + \|R_U\|_4^4}{d^2},
+\end{equation}
+where $R_U$ is the $(d^2-1)\times(d^2-1)$ non-identity transfer matrix with entries $R_U(P,Q) = d^{-1}\Tr(U P U^\dagger Q^\dagger)$ and $\|R_U\|_4^4 = \sum_{P,Q \neq I} |R_U(P,Q)|^4$.
+
+Because $R_U$ is unitary (and real orthogonal $R_U \in \SO(4^n-1)$ for $n$-qubit Pauli operators), every row has unit $\ell^2$-norm, so Cauchy--Schwarz yields the universal lower bound $\|R_U\|_4^4 \ge 1$, corresponding to the ceiling $M_2(U) \le \log_2(d^2/2)$ (or $2n - 1$ bits for $n$ qubits). Equality $\|R\|_4^4 = 1$ holds if and only if $R$ is completely flat, $|R_{ij}| = (d^2-1)^{-1/2}$ for all $i, j$.
+
+\paragraph{The central cross-domain collision.}
+For every $n$-qubit system ($n \ge 1$), the non-identity Pauli transfer matrix $R_U$ lies in the real special orthogonal group $\SO(N)$ of dimension $N = 4^n - 1 \equiv 3 \pmod 4$. A completely flat real orthogonal matrix $\sqrt{N} O \in \{\pm 1\}^{N\times N}$ is a real Hadamard matrix, which can exist only when $N \in \{1, 2\}$ or $4 \mid N$~\cite{Paley1933,Geramita1979}. Consequently, \emph{no $n$-qubit unitary gate can ever saturate the Cauchy--Schwarz ceiling $M_2(U) = 2n-1$}. This elementary arithmetic congruence immediately links four seemingly distant subjects:
+\begin{enumerate}
+  \item \emph{Quantum resource theory of gate magic}: exact ceilings on $M_2(U)$, superadditive entangling magic, and the optimality of third-level Clifford-hierarchy diagonal gates~\cite{Gottesman1999,Campbell2012};
+  \item \emph{Extremal $\ell^4$-geometry on $\Ort(N)$ and combinatorial design theory}: how flat a real orthogonal matrix of order $N \not\equiv 0 \pmod 4$ can be, where exact extremizers recover Hadamard $2$-designs, symmetric conference matrices, projective planes $\PG(2,q)$, and Householder reflections~\cite{Beth1999,Geramita1979};
+  \item \emph{Combinatorial weighing matrices inside adjoint Lie groups}: the realization of an exact $15\times 15$ weighing matrix $W(15,9) \in \{-1,0,+1\}^{15\times 15}$ inside $\Ad(\SU(4)) \subset \SO(15)$ via a one-line two-qubit gate;
+  \item \emph{Weingarten random-matrix calculus}: exact fourth-moment Haar averages $\E_{U\sim\U(d)}[\|R_U\|_4^4]$ via Collins--\'Sniady $S_4$ character formulas~\cite{Collins2003,Collins2006}.
+\end{enumerate}
+
+\paragraph{Summary of main results.}
+\begin{itemize}
+  \item \textbf{Theorem~\ref{thm:so3-ceiling} (Exact $1$-qubit ceiling \& $\SO(3)$ global $\ell^4$-minimum):} Using the exact quaternionic $S_4$-symmetric law $\|O(q)\|_4^4 = 3 - 16 e_2 + 64 e_2^2 - 96 e_3 + 768 e_4$ and a constructive seven-square positive-integer identity on the ordered simplex cone, we prove $\min_{O \in \Ort(3)} \|O\|_4^4 = \frac{11}{9}$ and $\max_{U \in \U(2)} M_2(U) = \log_2(9/5) \approx 0.8480$ bits, with complete uniqueness up to the single Clifford double coset $\Cl_1 U_\star \Cl_1$ of $U_\star = (X+Y+Z)/\sqrt{3}$ (comprising three distinct $S_4$-orbits of squared quaternion coordinates).
+  \item \textbf{Theorem~\ref{thm:mirsky-parity} \& Proposition~\ref{prop:design-hierarchy} (Universal Hadamard-parity obstruction \& combinatorial-design hierarchy):} For every $N \not\equiv 0 \pmod 4$ ($N \ge 3$) and every $O \in \Ort(N)$, we prove the unconditional lower bound
+  \[
+    \|O\|_4^4 \ge 1 + \frac{\bigl(\sqrt{1 + \sqrt{C_N}} - 1\bigr)^2}{N}, \qquad
+    C_N = \begin{cases} 1 - \frac{1}{N}, & N \text{ odd}, \\ 2\bigl(1 - \frac{2}{N}\bigr), & N \equiv 2 \pmod 4,\; N \ge 6, \end{cases}
+  \]
+  immediately tightening the $n$-qubit gate-magic ceiling for all $n \ge 1$ (Corollary~\ref{cor:nqubit-ceiling}). Matching $\Theta(1/N)$ upper bounds are proved explicitly via symmetric conference matrices ($\frac{N}{N-1}$), Hadamard $2$-designs $(4s^2-1, 2s^2-1, s^2-1)$ ($1 + \frac{2(2s^2-1)}{s^2(2s+1)^2}$, rational at every $n$-qubit dimension $N=4^n-1$ via $\PG(2n-1,2)$), and finite projective planes $\PG(2,q)$ (hitting exact $\frac{76-12\sqrt{2}}{49}$ at $N=7$ and $\frac{317-80\sqrt{3}}{169}$ at $N=13$).
+  \item \textbf{Theorem~\ref{thm:U159} \& Proposition~\ref{prop:chain3} (Exact $2$-qubit weighing-matrix gate $U_{15,9}$ \& superadditive surplus):} The closed-form gate $U_{15,9} = (2\sqrt{6})^{-1}(3 I\otimes I + I\otimes S + i S\otimes(I-S)) \in \SU(4)$ is local-unitary equivalent to a single $\mathrm{CZ}$ gate yet yields an exact weighing matrix $W_{15,9} = 3 R_{U_{15,9}} \in \{-1,0,+1\}^{15\times 15}$ ($W_{15,9} W_{15,9}^T = 9 I_{15}$, $\det(W_{15,9}/3) = +1$, all-$+1$ diagonal) with $\|R_{U_{15,9}}\|_4^4 = \frac{5}{3}$, $\Xi_{16}(U_{15,9}) = \frac{1}{6}$, and $M_2(U_{15,9}) = \log_2 6 \approx 2.5850$ bits. Combined with Theorem~\ref{thm:so3-ceiling}, this proves an unconditional superadditive entangling magic surplus of $\log_2(50/27) \approx +0.8890$ bits over all product $2$-qubit gates, extended to $\log_2(125/54) \approx +1.2109$ bits on $3$ qubits by an exact chain gate $U_{\mathrm{chain}}^{(3)}$ with $\Xi_{64} = \frac{2}{27}$. We also prove an exact Clifford-orbit Makhlin dichotomy shifting $(G_1,G_2)$ from $(0,1)$ to $(1/9, 1/3)$ while preserving $W(15,9)$.
+  \item \textbf{Theorems~\ref{thm:diag-barrier}, \ref{thm:cubic-qft}, and \ref{thm:weingarten} (Diagonal barrier, depth-$2$ cubic--QFT, and Weingarten laws):} Every diagonal gate $U \in \U(d)$ satisfies $\|R_U\|_4^4 \ge 2(d-1)$ ($\Xi_{d^2}(U) \ge (2d-1)/d^2$), saturated exactly by all canonical level-$3$ Clifford-hierarchy diagonal gates: $T$ ($d=2$), qutrit $T_3 = \mathrm{diag}(1,\zeta_9,\zeta_9^2)$ ($d=3$), controlled-$S$ ($d=4$), and prime cubic phase $U_3 = \mathrm{diag}(\omega_p^{x^3})$ ($p \ge 5$). Two cubic gates sandwiching a QFT achieve exact $\|R_{U_3 F_p U_3}\|_4^4 = 3 - 4/p + 1/p^2$ ($\Xi_{p^2} = (2p-1)^2/p^4$), jumping from $O(1/p)$ to $O(1/p^2)$ magic scaling. Finally, exact Collins--\'Sniady Weingarten integration yields $\E[\|R_U\|_4^4] = 3 + 24/(d^2(d^2-9))$ ($n$-qubit Pauli, $d=2^n \ge 4$; $9/5$ at $d=2$) and $2 + 6/(d^2(d^2-4))$ (odd-$d$ WH, $d \ge 3$), revealing exact cancellation of the $O(d^{-2})$ finite-size correction in both families.
+\end{itemize}
+
+\section{Preliminaries and Symplectic Parseval Duality}
+Let $\mathcal{H} = \C^d$ with $d \ge 2$. We consider two standard unitary operator bases $\{W_\alpha\}_{\alpha \in V}$ indexed by a finite abelian phase space $V$ of order $|V| = d^2$:
+\begin{enumerate}
+  \item \textbf{$n$-qubit Pauli basis ($d = 2^n$, $V = \F_2^{2n}$):} $W_\alpha = P_1 \otimes \dots \otimes P_n$ with $P_j \in \{I, X, Y, Z\}$, where each $W_\alpha$ is Hermitian ($W_\alpha^\dagger = W_\alpha$), unitary ($W_\alpha^2 = I$), and traceless for $\alpha \neq 0$, satisfying $W_\alpha W_\beta = (-1)^{\langle \alpha,\beta\rangle} W_\beta W_\alpha$ for the standard binary symplectic form $\langle \cdot,\cdot\rangle$ on $\F_2^{2n}$.
+  \item \textbf{Qudit Weyl--Heisenberg basis ($d \ge 3$, $V = \Z_d^2$):} $W_{a,b} = X_d^a Z_d^b$, where $(X_d\ket{x}) = \ket{x+1 \bmod d}$ and $(Z_d\ket{x}) = \omega_d^x \ket{x}$ with $\omega_d = e^{2\pi i/d}$, satisfying $W_\alpha W_\beta = \omega_d^{\langle \alpha,\beta\rangle} W_\beta W_\alpha$ where $\langle (a,b),(a',b')\rangle = b a' - a b' \bmod d$.
+\end{enumerate}
+In both cases $\frac{1}{d}\Tr(W_\alpha^\dagger W_\beta) = \delta_{\alpha,\beta}$.
+
+\begin{definition}[Unitary transfer matrix and $2$-stabilizer R\'enyi gate magic]
+For $U \in \U(d)$, the \emph{non-identity transfer matrix} $R_U$ of size $N \times N$ ($N = d^2-1$) has entries
+\begin{equation}
+  R_U(\alpha, \beta) \coloneqq \frac{1}{d}\Tr\!\left(U W_\alpha U^\dagger W_\beta^\dagger\right), \qquad \alpha,\beta \in V \setminus \{0\}.
+\end{equation}
+The \emph{Choi stabilizer purity} and \emph{$2$-stabilizer R\'enyi gate magic} are
+\begin{equation}
+  \Xi_{d^2}(U) \coloneqq \frac{1}{d^2}\sum_{\alpha,\beta \in V} \bigl|\bra{\Phi_U} (W_\alpha \otimes W_\beta^T)\ket{\Phi_U}\bigr|^4 = \frac{1 + \|R_U\|_4^4}{d^2}, \qquad M_2(U) \coloneqq -\log_2 \Xi_{d^2}(U),
+\end{equation}
+where $\ket{\Phi_U} = (U \otimes I)\ket{\Phi_d^+}$ with $\ket{\Phi_d^+} = d^{-1/2}\sum_{j=0}^{d-1}\ket{j}\ket{j}$, and $\|R_U\|_4^4 = \sum_{\alpha,\beta \neq 0} |R_U(\alpha,\beta)|^4$.
+\end{definition}
+
+Using the Choi--Jamio\l kowski identity $\bra{\Phi_U}(W_\alpha \otimes W_\beta^T)\ket{\Phi_U} = d^{-1}\Tr(U^\dagger W_\alpha U W_\beta) = R_{U^\dagger}(\alpha, \beta)$ (for Hermitian Paulis, and up to relabeling $\beta \mapsto -\beta$ in the WH case), the terms with $\alpha = 0, \beta \neq 0$ or $\alpha \neq 0, \beta = 0$ vanish identically since $U$ is unitary and $\Tr(W_\alpha) = 0$ for $\alpha \neq 0$, while $(\alpha,\beta) = (0,0)$ contributes $1$. Because $\Ad(U)$ preserves the Hilbert--Schmidt inner product on the $(d^2-1)$-dimensional traceless subspace, $R_U \in \U(d^2-1)$ in general and $R_U \in \SO(4^n-1)$ in the $n$-qubit Pauli case (since $\Ad(\SU(2^n))$ is connected and fixes the real subspace of traceless Hermitian matrices).
+
+\begin{lemma}[Clifford invariance, product multiplicativity, and Symplectic Parseval Duality]\label{lem:parseval}
+Let $U, U_1, U_2 \in \U(d)$ and let $C_1, C_2 \in \Cl(d)$ be Clifford unitaries (normalizing the Pauli/Weyl--Heisenberg group up to phases). Then:
+\begin{enumerate}
+  \item[(a)] $\|R_{C_1 U C_2}\|_4^4 = \|R_U\|_4^4$ and $M_2(C_1 U C_2) = M_2(U)$.
+  \item[(b)] $\Xi_{d_1^2 d_2^2}(U_1 \otimes U_2) = \Xi_{d_1^2}(U_1)\,\Xi_{d_2^2}(U_2)$ and $M_2(U_1 \otimes U_2) = M_2(U_1) + M_2(U_2)$.
+  \item[(c)] Expanding $U = \sum_{\alpha \in V} c_\alpha W_\alpha$ with $p_U(\alpha) \coloneqq |c_\alpha|^2 = d^{-2}|\Tr(U W_\alpha^\dagger)|^2$ ($\sum_{\alpha \in V} p_U(\alpha) = 1$), the diagonal entries of $R_U$ equal the symplectic Fourier transform of $p_U$:
+  \begin{equation}\label{eq:diag-fourier}
+    R_U(\beta, \beta) = \sum_{\alpha \in V} p_U(\alpha)\,\omega_d^{\langle \alpha, \beta\rangle} \qquad (\forall \beta \in V \setminus \{0\}),
+  \end{equation}
+  where $\omega_d = -1$ in the $n$-qubit Pauli case, and therefore
+  \begin{equation}\label{eq:parseval}
+    1 + \sum_{\beta \in V \setminus \{0\}} |R_U(\beta, \beta)|^2 = d^2 \sum_{\alpha \in V} p_U(\alpha)^2.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Conjugation by a Clifford operator acts on $\{W_\alpha\}_{\alpha \neq 0}$ by a monomial unitary (signed permutation for Paulis), which preserves the entrywise $\ell^4$-norm of $R_U$.
+(b) The full $d_1^2 d_2^2 \times d_1^2 d_2^2$ transfer matrix of $U_1 \otimes U_2$ is $(1 \oplus R_{U_1}) \otimes (1 \oplus R_{U_2})$, whose entrywise $\ell^4$-norm is $(1 + \|R_{U_1}\|_4^4)(1 + \|R_{U_2}\|_4^4)$.
+(c) Substituting $U = \sum_\alpha c_\alpha W_\alpha$ and $U^\dagger = \sum_{\alpha'} \overline{c_{\alpha'}} W_{\alpha'}^\dagger$ into $R_U(\beta, \beta) = d^{-1}\Tr(U W_\beta U^\dagger W_\beta^\dagger)$ and commuting $W_\beta$ past $W_{\alpha'}^\dagger$ via $W_\beta W_{\alpha'}^\dagger = \omega_d^{\langle \alpha', \beta\rangle} W_{\alpha'}^\dagger W_\beta$ gives
+\[
+  R_U(\beta,\beta) = \sum_{\alpha, \alpha' \in V} c_\alpha \overline{c_{\alpha'}}\,\omega_d^{\langle \alpha', \beta\rangle} \frac{1}{d}\Tr(W_\alpha W_{\alpha'}^\dagger) = \sum_{\alpha \in V} |c_\alpha|^2 \omega_d^{\langle \alpha, \beta\rangle}.
+\]
+Setting $R_U(0,0) = 1 = \sum_\alpha p_U(\alpha)$ and summing $|R_U(\beta,\beta)|^2$ over all $\beta \in V$ yields~\eqref{eq:parseval} by orthogonality of symplectic characters $\sum_{\beta \in V} \omega_d^{\langle \alpha - \alpha', \beta\rangle} = d^2 \delta_{\alpha,\alpha'}$.
+\end{proof}
+
+\section{Exact Quaternionic \texorpdfstring{$\SO(3)$}{SO(3)} Ceiling and 1-Qubit Gate Magic}
+For $n=1$ qubit ($d=2$, $N=3$), the adjoint representation $\Ad \colon \SU(2) \to \SO(3)$ is surjective with kernel $\{\pm I\}$. Thus minimizing $\Xi_4(U)$ over all $U \in \U(2)$ is equivalent to minimizing $\|O\|_4^4$ over all $O \in \Ort(3)$ (since $\|-O\|_4^4 = \|O\|_4^4$ relates $\Ort(3) \setminus \SO(3)$ to $\SO(3)$). We now solve this global non-convex optimization problem completely and constructively.
+
+\begin{theorem}[Exact $\SO(3)$ $\ell^4$-minimum and $1$-qubit gate-magic ceiling]\label{thm:so3-ceiling}
+Let $O(q) \in \SO(3)$ be the rotation matrix associated with a unit quaternion $q = (w, x, y, z) \in S^3$ ($w^2 + x^2 + y^2 + z^2 = 1$), and set $(a, b, c, d) = (w^2, x^2, y^2, z^2) \in \Delta_3$ with elementary symmetric polynomials $e_1 = a+b+c+d = 1$, $e_2 = \sum_{i<j} a_i a_j$, $e_3 = \sum_{i<j<k} a_i a_j a_k$, and $e_4 = abcd$.
+\begin{enumerate}
+  \item[(a)] \textbf{Quaternionic $S_4$-symmetric law:}
+  \begin{equation}\label{eq:so3-symf}
+    \|O(q)\|_4^4 = 3 - 16 e_2 + 64 e_2^2 - 96 e_3 + 768 e_4.
+  \end{equation}
+  \item[(b)] \textbf{Sharp global minimum:} For every $O \in \Ort(3)$ and every $U \in \U(2)$,
+  \begin{equation}\label{eq:so3-bound}
+    \|O\|_4^4 \ge \frac{11}{9}, \qquad \Xi_4(U) \ge \frac{5}{9}, \qquad M_2(U) \le \log_2\!\left(\frac{9}{5}\right) \approx 0.847997\;\text{bits}.
+  \end{equation}
+  \item[(c)] \textbf{Complete classification of extremizers:} Equality holds in~\eqref{eq:so3-bound} if and only if the unordered quadruple $\{w^2, x^2, y^2, z^2\}$ lies in one of the three $S_4$-orbits
+  \[
+    \Bigl\{0, \tfrac{1}{3}, \tfrac{1}{3}, \tfrac{1}{3}\Bigr\}, \qquad
+    \Bigl\{0, \tfrac{1}{6}, \tfrac{1}{6}, \tfrac{2}{3}\Bigr\}, \qquad
+    \Bigl\{\tfrac{1}{12}, \tfrac{1}{12}, \tfrac{1}{12}, \tfrac{3}{4}\Bigr\}.
+  \]
+  Equivalently, $O$ is a signed-permutation conjugate of the Householder reflection $R_{U_\star} = \frac{2}{3} J_3 - I_3$, and $U$ lies in the unique Clifford double coset $\Cl_1 U_\star \Cl_1$ of the Hermitian magic reflection
+  \begin{equation}\label{eq:Ustar}
+    U_\star \coloneqq \frac{X + Y + Z}{\sqrt{3}}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) In quaternion coordinates $q = (w,x,y,z) \in S^3$, the rotation matrix is
+\[
+  O(q) = \begin{pmatrix}
+    w^2+x^2-y^2-z^2 & 2(xy-wz) & 2(xz+wy) \\
+    2(xy+wz) & w^2-x^2+y^2-z^2 & 2(yz-wx) \\
+    2(xz-wy) & 2(yz+wx) & w^2-x^2-y^2+z^2
+  \end{pmatrix}.
+\]
+Each symmetric off-diagonal pair cancels all odd powers of $w, x, y, z$:
+\[
+  \bigl(2(xy - wz)\bigr)^4 + \bigl(2(xy + wz)\bigr)^4 = 32\bigl(x^4 y^4 + 6 w^2 x^2 y^2 z^2 + w^4 z^4\bigr) = 32(b^2 c^2 + 6 abcd + a^2 d^2),
+\]
+and analogously for the remaining two pairs. Combining these with the three diagonal fourth powers $(a+b-c-d)^4 + (a-b+c-d)^4 + (a-b-c+d)^4$ gives the fully $S_4$-symmetric polynomial
+\[
+  \|O(q)\|_4^4 = 3\sum a_i^4 - 4\sum_{i\neq j} a_i^3 a_j + 50\sum_{i<j} a_i^2 a_j^2 - 12\sum_{i\neq j<k} a_i^2 a_j a_k + 648 e_4.
+\]
+Using the elementary symmetric expansions on $s_1 = e_1 = 1$,
+\begin{align*}
+  e_1^4 &= \sum a_i^4 + 4\sum a_i^3 a_j + 6\sum a_i^2 a_j^2 + 12\sum a_i^2 a_j a_k + 24 e_4, \\
+  e_1^2 e_2 &= \sum a_i^3 a_j + 2\sum a_i^2 a_j^2 + 5\sum a_i^2 a_j a_k + 12 e_4, \\
+  e_2^2 &= \sum a_i^2 a_j^2 + 2\sum a_i^2 a_j a_k + 6 e_4, \qquad
+  e_1 e_3 = \sum a_i^2 a_j a_k + 4 e_4,
+\end{align*}
+sequential elimination of $\sum a_i^4$, $\sum a_i^3 a_j$, $\sum a_i^2 a_j^2$, and $\sum a_i^2 a_j a_k$ yields~\eqref{eq:so3-symf} identically.
+
+(b) Homogenize $F(a,b,c,d) \coloneqq 3 s_1^4 - 16 s_1^2 e_2 + 64 e_2^2 - 96 s_1 e_3 + 768 e_4$ where $s_1 = a+b+c+d$. By $S_4$-symmetry of $F$, we may assume without loss of generality that $0 \le a \le b \le c \le d$, and parameterize the ordered cone by nonnegative variables $(a, u, v, w) \in \R_{\ge 0}^4$ via $b = a+u$, $c = a+u+v$, $d = a+u+v+w$. Setting $H \coloneqq w - 8a - 5u - 2v$, direct polynomial expansion verifies the exact identity
+\begin{align}
+  \frac{9}{4}\bigl(F(a,a+u,a+u+v,a+u+v+w) &- \tfrac{11}{9}s_1^4\bigr) \nonumber\\
+  = \bigl(2w(w - 3u - 8a) - v(3u+w) &- 32au - 24av\bigr)^2 + 20 aw H^2 + 16 a^2 H^2 \nonumber\\
+  + 28 au(8a-w)^2 + 24 av(8a-w)^2 &+ 16 v^2(a - 2v)^2 + v^2(16a - 7w)^2 \nonumber\\
+  + 1600 a^2 u^2 + 2176 a^2 u v + 48 a^2 v^2 &+ 972 a u^3 + 1752 a u^2 v + 88 a u^2 w \nonumber\\
+  + 720 a u v^2 + 16 a u v w + 27 u^2 v^2 &+ 96 u v^3 + 138 u v^2 w + 128 v^3 w + 10 v^2 w^2. \label{eq:sos-7sq}
+\end{align}
+Every term on the right-hand side of~\eqref{eq:sos-7sq} is a nonnegative integer multiple of a square times a monomial in $a, u, v, w \ge 0$. Hence $9 F(a,b,c,d) \ge 11 s_1^4$ on $\R_{\ge 0}^4$, proving $\|O(q)\|_4^4 \ge \frac{11}{9}$ for all $O \in \Ort(3)$, and therefore $\Xi_4(U) = (1 + \|R_U\|_4^4)/4 \ge \frac{5}{9}$.
+
+(c) Suppose equality holds in~\eqref{eq:sos-7sq} with $a,u,v,w \ge 0$ and $s_1 = 4a + 3u + 2v + w > 0$. Every term on the right-hand side must vanish. From $48 a^2 v^2 = 0$ we get $av = 0$, and from $16 v^2(a-2v)^2 = 0$ we get $v = 0$ or $a = 2v$; in the latter case $2v^2 = av = 0$, so in all cases $v = 0$. Next, $1600 a^2 u^2 = 0$ forces $au = 0$.
+\begin{itemize}
+  \item If $a = 0$ and $v = 0$, the first square reduces to $(2w(w - 3u))^2 = 0$, so either $w = 0$ (giving $(a,b,c,d) = (0,u,u,u)$, i.e.\ $(0,\frac{1}{3},\frac{1}{3},\frac{1}{3})$) or $w = 3u$ (giving $(0,u,u,4u)$, i.e.\ $(0,\frac{1}{6},\frac{1}{6},\frac{2}{3})$).
+  \item If $u = 0$ and $v = 0$, the first square and $16 a^2 H^2 = 0$ force $w = 8a$ (since $a > 0$ if $w = 0$ would contradict $16 a^2 (-8a)^2 = 0$), giving $(a,a,a,9a)$, i.e.\ $(\frac{1}{12},\frac{1}{12},\frac{1}{12},\frac{3}{4})$.
+\end{itemize}
+Evaluating $O(q)$ on all three orbits shows that every minimizer has entries consisting of three entries of magnitude $\frac{1}{3}$ and six of magnitude $\frac{2}{3}$ (one $\pm\frac{1}{3}$ per row and column), hence is obtained from $R_{U_\star} = \frac{2}{3}J_3 - I_3$ by signed row/column permutations (the $48$-element octahedral group, whose orientation-preserving subgroup of order $24$ is $\Ad(\Cl_1)$). Explicitly, the three $S_4$-orbits correspond to $U_\star = (X+Y+Z)/\sqrt{3}$ (Orbit~1), $H U_\star = (2I - iX + iZ)/\sqrt{6}$ (Orbit~2), and $C_3 U_\star = \exp(i\frac{\pi}{6} U_\star)$ (Orbit~3, where $C_3 \in \Cl_1$ cyclically permutes $X \to Y \to Z$).
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:so3-ceiling} settles the exact hierarchy of $1$-qubit gates: the canonical $T$-gate achieves $M_2(T) = \log_2(4/3) \approx 0.4150$ bits ($\Xi_4 = 3/4$), a Haar-random $1$-qubit gate averages $\E[\Xi_4] = 7/10$ ($-\log_2(7/10) \approx 0.5146$ bits; see Theorem~\ref{thm:weingarten}), and the magic reflection $U_\star$ reaches the global ceiling $\log_2(9/5) \approx 0.8480$ bits ($\Xi_4 = 5/9$), strictly below the naive Cauchy--Schwarz ceiling $1$ bit by $\log_2(10/9) \approx 0.1520$ bits.
+\end{remark}
+
+\section{Universal Hadamard-Parity Obstruction and Combinatorial-Design Hierarchy}
+We now extend the $N=3$ obstruction to \emph{every} real orthogonal order $N \not\equiv 0 \pmod 4$ ($N \ge 3$), proving the exact $\Theta(1/N)$ scaling law of $\min_{O \in \Ort(N)} \|O\|_4^4 - 1$ with explicit non-asymptotic upper and lower constants.
+
+\begin{theorem}[Universal Hadamard-parity obstruction on $\Ort(N)$]\label{thm:mirsky-parity}
+Let $N \ge 3$ satisfy $N \not\equiv 0 \pmod 4$. Then for every real orthogonal matrix $O \in \Ort(N)$,
+\begin{equation}\label{eq:mirsky-lb}
+  \|O\|_4^4 \ge 1 + \frac{\bigl(\sqrt{1 + \sqrt{C_N}} - 1\bigr)^2}{N}, \qquad
+  C_N \coloneqq \begin{cases}
+    1 - \dfrac{1}{N}, & N \text{ odd}, \\[8pt]
+    2\Bigl(1 - \dfrac{2}{N}\Bigr), & N \equiv 2 \pmod 4,\; N \ge 6.
+  \end{cases}
+\end{equation}
+In particular, $\liminf_{N \text{ odd}} N(\min_{O \in \Ort(N)} \|O\|_4^4 - 1) \ge (\sqrt{2}-1)^2 = 3 - 2\sqrt{2} \approx 0.17157$, and $\liminf_{N \equiv 2 \pmod 4} N(\min_{O \in \Ort(N)} \|O\|_4^4 - 1) \ge (\sqrt{1+\sqrt{2}}-1)^2 \approx 0.30656$.
+\end{theorem}
+
+\begin{proof}
+Let $\varepsilon \coloneqq \|O\|_4^4 - 1 \ge 0$. Because every row of $O$ has unit $\ell^2$-norm, $\sum_{j=1}^N (O_{ij}^2 - N^{-1})^2 = \sum_{j=1}^N O_{ij}^4 - N^{-1}$, and summing over $i = 1, \dots, N$ yields
+\begin{equation}\label{eq:l4-var}
+  \varepsilon = \sum_{i,j=1}^N \left(O_{ij}^2 - \frac{1}{N}\right)^2.
+\end{equation}
+Define the sign matrix $S \in \{\pm 1\}^{N \times N}$ by $S_{ij} = 1$ if $O_{ij} \ge 0$ and $S_{ij} = -1$ if $O_{ij} < 0$, and write $\Delta \coloneqq O - N^{-1/2} S$. Since $|O_{ij}| + N^{-1/2} \ge N^{-1/2}$ for all $i,j$, we have $\bigl||O_{ij}| - N^{-1/2}\bigr| = |O_{ij}^2 - N^{-1}|/(|O_{ij}| + N^{-1/2}) \le \sqrt{N}\,|O_{ij}^2 - N^{-1}|$. Squaring and summing over all $(i,j)$ gives
+\begin{equation}\label{eq:delta-frob}
+  \|\Delta\|_F^2 = \sum_{i,j=1}^N \left(|O_{ij}| - \frac{1}{\sqrt{N}}\right)^2 \le N \sum_{i,j=1}^N \left(O_{ij}^2 - \frac{1}{N}\right)^2 = N\varepsilon.
+\end{equation}
+Next, lower-bound the Frobenius deviation $\bigl\|N^{-1} S S^T - I_N\bigr\|_F^2 = N^{-2}\sum_{i \neq j} (S S^T)_{ij}^2$ of the sign Gram matrix $S S^T$:
+\begin{itemize}
+  \item \emph{Case 1 ($N$ odd):} Every off-diagonal inner product $(S S^T)_{ij} = \sum_{k=1}^N S_{ik} S_{jk}$ is a sum of $N$ terms in $\{\pm 1\}$, hence is an odd integer, so $|(S S^T)_{ij}| \ge 1$ for all $i \neq j$. Thus
+  \[
+    \left\|\frac{1}{N} S S^T - I_N\right\|_F^2 \ge \frac{N(N-1)}{N^2} = 1 - \frac{1}{N} = C_N.
+  \]
+  \item \emph{Case 2 ($N \equiv 2 \pmod 4$, $N \ge 6$):} Define the graph $G$ on $\{1,\dots,N\}$ whose edges are pairs $\{i,j\}$ with $(S S^T)_{ij} = 0$. For any three distinct rows $i,j,k$, let $a_{ij}$ be the number of coordinates where $S_{ir} \neq S_{jr}$; then $(S S^T)_{ij} = N - 2 a_{ij}$. Since $a_{ij} + a_{jk} + a_{ki}$ is even (each coordinate contributes $0$ or $2$ disagreements among three signs), we have
+  \[
+    (S S^T)_{ij} + (S S^T)_{jk} + (S S^T)_{ki} = 3N - 2(a_{ij}+a_{jk}+a_{ki}) \equiv 3N \equiv 2 \pmod 4.
+  \]
+  Consequently, $(S S^T)_{ij}$, $(S S^T)_{jk}$, and $(S S^T)_{ki}$ cannot all vanish, so $G$ is \emph{triangle-free}. By Mantel's theorem~\cite{Mantel1907}, $|E(G)| \le \lfloor N^2/4 \rfloor = N^2/4$. Every non-edge $\{i,j\} \notin E(G)$ has a nonzero even inner product $(S S^T)_{ij}$, hence $|(S S^T)_{ij}| \ge 2$ and $(S S^T)_{ij}^2 \ge 4$. Since there are at least $\binom{N}{2} - N^2/4 = N(N-2)/4$ unordered non-edges (twice as many ordered pairs),
+  \[
+    \left\|\frac{1}{N} S S^T - I_N\right\|_F^2 \ge \frac{2 \cdot \frac{N(N-2)}{4} \cdot 4}{N^2} = 2\left(1 - \frac{2}{N}\right) = C_N.
+  \]
+\end{itemize}
+Finally, let $\sigma_1 \ge \dots \ge \sigma_N \ge 0$ be the singular values of $N^{-1/2} S$. Because all singular values of $O \in \Ort(N)$ equal $1$, Mirsky's singular-value inequality~\cite{Mirsky1960,Bhatia1997} yields
+\begin{equation}\label{eq:mirsky-step}
+  x^2 \coloneqq \sum_{k=1}^N (\sigma_k - 1)^2 \le \left\|\frac{1}{\sqrt{N}} S - O\right\|_F^2 = \|\Delta\|_F^2 \le N\varepsilon.
+\end{equation}
+In particular, $|\sigma_k - 1| \le x$ for every $k$, so $\sigma_k + 1 \le 2 + x$. Therefore
+\[
+  C_N \le \left\|\frac{1}{N} S S^T - I_N\right\|_F^2 = \sum_{k=1}^N (\sigma_k^2 - 1)^2 = \sum_{k=1}^N (\sigma_k - 1)^2(\sigma_k + 1)^2 \le (2 + x)^2 x^2 = \bigl((x+1)^2 - 1\bigr)^2.
+\]
+Taking nonnegative square roots gives $(x+1)^2 - 1 \ge \sqrt{C_N}$, hence $x \ge \sqrt{1 + \sqrt{C_N}} - 1$. Squaring and combining with $x^2 \le N\varepsilon$ establishes~\eqref{eq:mirsky-lb}.
+\end{proof}
+
+\begin{corollary}[Unconditional $n$-qubit unitary gate-magic ceiling]\label{cor:nqubit-ceiling}
+For every $n \ge 1$ and every $n$-qubit unitary gate $U \in \U(2^n)$, setting $N = 4^n - 1 \equiv 3 \pmod 4$,
+\begin{equation}\label{eq:nqubit-ceiling}
+  \Xi_{4^n}(U) \ge \frac{2}{4^n} + \frac{\bigl(\sqrt{1 + \sqrt{1 - N^{-1}}} - 1\bigr)^2}{4^n N} > \frac{2}{4^n}, \qquad
+  M_2(U) < 2n - 1.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Since $R_U \in \SO(4^n-1)$ and $4^n - 1 \equiv 3 \pmod 4$ is odd for all $n \ge 1$, Theorem~\ref{thm:mirsky-parity} applies directly to $O = R_U$ in~\eqref{eq:gate-magic-def}.
+\end{proof}
+
+We now show that the $\Theta(1/N)$ scaling of Theorem~\ref{thm:mirsky-parity} is sharp across both congruence classes via four classical combinatorial design families.
+
+\begin{proposition}[Combinatorial-design $\ell^4$-hierarchy on $\Ort(N)$]\label{prop:design-hierarchy}
+\begin{enumerate}
+  \item[(a)] \textbf{Symmetric conference matrices ($N \equiv 2 \pmod 4$):} Whenever a conference matrix $C_N \in \{-1,0,+1\}^{N\times N}$ of order $N$ exists ($C_N C_N^T = (N-1)I_N$, e.g.\ Paley constructions $N = p^k + 1 \equiv 2 \pmod 4$~\cite{Paley1933}), $O = (N-1)^{-1/2} C_N \in \Ort(N)$ achieves
+  \[
+    \|O\|_4^4 = \frac{N}{N-1} = 1 + \frac{1}{N-1}.
+  \]
+  \item[(b)] \textbf{Hadamard $2$-designs ($N = 4s^2 - 1$):} Let $A \in \{0,1\}^{N\times N}$ be the incidence matrix of a symmetric $(4s^2-1, 2s^2-1, s^2-1)$ Hadamard $2$-design (which exists for every $n$-qubit dimension $N = 4^n - 1$ via the point-hyperplane design of $\PG(2n-1, 2)$ with $s = 2^{n-1} \in \Z$, as well as Paley designs for prime $N \equiv 3 \pmod 4$~\cite{Beth1999}). Setting
+  \begin{equation}\label{eq:h2d-entries}
+    O_{4s^2-1} \coloneqq -\frac{1}{2s+1}\,A + \frac{s+1}{s(2s+1)}\,(J_N - A)
+  \end{equation}
+  yields an orthogonal matrix $O_{4s^2-1} \in \Ort(4s^2-1)$ with exact $\ell^4$-norm
+  \begin{equation}\label{eq:h2d-l4}
+    \|O_{4s^2-1}\|_4^4 = 1 + \frac{2(2s^2 - 1)}{s^2(2s+1)^2} = \frac{4s^4 + 4s^3 + 5s^2 - 2}{s^2(2s+1)^2}.
+  \end{equation}
+  In particular, for every $n$-qubit dimension $N = 4^n-1$ ($s = 2^{n-1}$), $O_{4^n-1}$ has rational entries and rational $\ell^4$-norm: $\frac{11}{9}$ ($N=3$), $\frac{57}{50}$ ($N=15$), $\frac{679}{648}$ ($N=63$), $\frac{9375}{9248}$ ($N=255$), scaling as $1 + \frac{4}{N} + O(N^{-3/2})$. For the Fano plane $\PG(2,2)$ ($N=7$, $s = \sqrt{2}$),~\eqref{eq:h2d-l4} gives $\frac{76 - 12\sqrt{2}}{49} \approx 1.204682$.
+  \item[(c)] \textbf{Projective planes $\PG(2,q)$ ($N = q^2+q+1$) and Householder reflections:} For any projective plane of order $q$ with incidence matrix $A$ (parameters $(q^2+q+1, q+1, 1)$), the matrix $O = \beta\bigl((-q+\sqrt{q})A + (J_N - A)\bigr)$ with $\beta^{-2} = (q+1)(q-\sqrt{q})^2 + q^2$ lies in $\Ort(q^2+q+1)$; at $q=3$ ($N=13$) this gives $\|O_{\PG(2,3)}\|_4^4 = \frac{317 - 80\sqrt{3}}{169} \approx 1.055834$. The Householder reflection $I_N - \frac{2}{N}J_N \in \Ort(N)$ gives $\frac{(N-2)^4 + 16(N-1)}{N^3}$, yielding $\frac{11}{9}$ ($N=3$) and $\frac{29}{25} = 1.16$ ($N=5$), and is strictly beaten by conference matrices $\frac{N}{N-1}$ for all $N \ge 6$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Each of the $N$ rows of $C_N$ has $N-1$ entries of magnitude $1$ and one $0$, so $\|O\|_4^4 = N(N-1)(N-1)^{-2} = N/(N-1)$.
+(b) Let $v = 4s^2-1$, $k = 2s^2-1$, $\lambda = s^2-1$. Writing $\alpha = -s$ and $\beta = s+1$ before normalizing by $s(2s+1)$, the row squared norm is
+\[
+  k\alpha^2 + (v-k)\beta^2 = (2s^2-1)s^2 + 2s^2(s+1)^2 = s^2(4s^2+4s+1) = s^2(2s+1)^2,
+\]
+and the inner product of any two distinct rows is
+\[
+  \lambda \alpha^2 + 2(k-\lambda)\alpha\beta + (v - 2k + \lambda)\beta^2 = (s^2-1)s^2 - 2s^2 \cdot s(s+1) + s^2(s+1)^2 = 0.
+\]
+Hence $O_{4s^2-1} \in \Ort(4s^2-1)$, and its $\ell^4$-excess satisfies the exact polynomial identity
+\[
+  (4s^2-1)\bigl((2s^2-1)s^4 + 2s^2(s+1)^4\bigr) - s^4(2s+1)^4 = 2s^2(2s^2-1)(2s+1)^2,
+\]
+dividing by $s^4(2s+1)^4$ gives~\eqref{eq:h2d-l4}.
+(c) For a symmetric $(q^2+q+1, q+1, 1)$ design, the off-diagonal orthogonality equation $r^2 + 2q r + (q^2-q) = 0$ has root $r = -q + \sqrt{q}$, yielding exact orthogonality and $\frac{317-80\sqrt{3}}{169}$ at $q=3$. Finally, setting $N = m + 6$ ($m \ge 0$), $((N-2)^4 + 16(N-1))(N-1) - N^4 = m^5 + 20m^4 + 152m^3 + 536m^2 + 832m + 384 > 0$, proving $\frac{N}{N-1} < \|I_N - \frac{2}{N}J_N\|_4^4$ for all $N \ge 6$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact $\ell^4$-flatness hierarchy on $\Ort(N)$ ($N \not\equiv 0 \pmod 4$): unconditional Mirsky--parity lower bounds (Theorem~\ref{thm:mirsky-parity}), exact combinatorial-design upper bounds (Proposition~\ref{prop:design-hierarchy}), and Cayley--Riemannian numerical minima on $\Ort(N)$.}
+\label{tab:orth-hierarchy}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cclccc@{}}
+\toprule
+$N$ & $N \bmod 4$ & Exact design construction & Mirsky LB & Design $\|O\|_4^4$ & Riemannian $\min$ \\
+\midrule
+$3$  & $3$ & Householder / $(3,1,0)$ (exact opt.) & $1.040316$ & $11/9 \approx 1.222222$ & $1.222222$ \\
+$5$  & $1$ & Householder $I_5 - \frac{2}{5}J_5$ & $1.028290$ & $29/25 = 1.160000$ & $1.160000$ \\
+$6$  & $2$ & Paley conference $C_6$ & $1.036391$ & $6/5 = 1.200000$ & $1.200000$ \\
+$7$  & $3$ & Fano plane $\PG(2,2)$ $(7,3,1)$ & $1.021459$ & $(76-12\sqrt{2})/49 \approx 1.204682$ & $1.204682$ \\
+$10$ & $2$ & Conference matrix $C_{10}$ & $1.025464$ & $10/9 \approx 1.111111$ & $1.111111$ \\
+$11$ & $3$ & Paley $(11,5,2)$ Hadamard $2$-design & $1.014405$ & $(493-40\sqrt{3})/363 \approx 1.167267$ & $1.149526$ \\
+$13$ & $1$ & Projective plane $\PG(2,3)$ $(13,4,1)$ & $1.012412$ & $(317-80\sqrt{3})/169 \approx 1.055834$ & $1.055834$ \\
+$14$ & $2$ & Paley conference $C_{14}$ & $1.019257$ & $14/13 \approx 1.076923$ & $1.076923$ \\
+$15$ & $3$ & $\PG(3,2)$ $(15,7,3)$ Hadamard $2$-design & $1.010899$ & $57/50 = 1.140000$ & $1.110068$ \\
+$63$ & $3$ & $\PG(5,2)$ $(63,31,15)$ ($3$-qubit) & $1.002692$ & $679/648 \approx 1.047840$ & --- \\
+$255$& $3$ & $\PG(7,2)$ $(255,127,63)$ ($4$-qubit) & $1.000672$ & $9375/9248 \approx 1.013733$ & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_so3_landscape_and_ort_hierarchy.png}
+\caption{(a) Exact $\SO(3)$ quaternionic $\ell^4$-landscape $\|O(q)\|_4^4$ on the boundary simplex $w = 0$ ($x^2+y^2+z^2 = 1$), displaying the global minimum $11/9$ at Orbit~1 $(0,\frac{1}{3},\frac{1}{3},\frac{1}{3})$ and the three permutations of Orbit~2 $(0,\frac{1}{6},\frac{1}{6},\frac{2}{3})$, alongside the $T$-gate edge value $2$. (b) Universal $\ell^4$-flatness gap $\min_{O \in \Ort(N)} \|O\|_4^4 - 1$ for $N = 3,\dots,15$: unconditional Mirsky--parity lower bounds (Theorem~\ref{thm:mirsky-parity}) bracketed above by Hadamard $2$-designs, symmetric conference matrices, Householder $N=5$, $\PG(2,3)$ at $N=13$, and Riemannian numerical search.}
+\label{fig:so3-ort}
+\end{figure}
+
+Remarkably, as Table~\ref{tab:orth-hierarchy} records, the exact combinatorial-design matrices match the unconstrained Cayley--Riemannian numerical minima on $\Ort(N)$ to machine precision at $N = 3, 5, 6, 7, 10, 13, 14$, while at $N = 11$ and $N = 15$ non-two-valued orthogonal matrices achieve strictly lower norms ($1.1495$ and $1.1101$) than the corresponding Hadamard $2$-designs.
+
+\section{Exact Two-Qubit Weighing-Matrix Gate \texorpdfstring{$U_{15,9}$}{U\_\{15,9\}} and Superadditive Magic}
+For $n=2$ qubits ($d=4$, $N=15$), Theorem~\ref{thm:so3-ceiling} and Lemma~\ref{lem:parseval}(b) immediately give the exact product-gate ceiling: for all $U_1, U_2 \in \U(2)$,
+\begin{equation}\label{eq:prod2-ceiling}
+  \Xi_{16}(U_1 \otimes U_2) = \Xi_4(U_1)\,\Xi_4(U_2) \ge \left(\frac{5}{9}\right)^2 = \frac{25}{81}, \qquad
+  M_2(U_1 \otimes U_2) \le \log_2\!\left(\frac{81}{25}\right) \approx 1.695994\;\text{bits}.
+\end{equation}
+We now construct a remarkably simple closed-form two-qubit entangling gate that shatters this product ceiling by realizing an exact combinatorial weighing matrix $W(15, 9)$~\cite{Geramita1979} inside the adjoint image $\Ad(\SU(4)) \subset \SO(15)$.
+
+\begin{theorem}[Exact $2$-qubit weighing-matrix gate $U_{15,9}$ and superadditive magic surplus]\label{thm:U159}
+Let $S \coloneqq X + Y + Z = \sqrt{3}\,U_\star$, and define the $4\times 4$ matrix
+\begin{equation}\label{eq:U159-def}
+  U_{15,9} \coloneqq \frac{1}{2\sqrt{6}}\Bigl(3\,I \otimes I + I \otimes S + i\,S \otimes (I - S)\Bigr).
+\end{equation}
+Then:
+\begin{enumerate}
+  \item[(a)] \textbf{Unitarity and controlled magic-axis factorization:} $U_{15,9} \in \SU(4)$ ($\det U_{15,9} = 1$), and up to global phase
+  \begin{equation}\label{eq:U159-exp}
+    U_{15,9} = \exp\!\left(i\frac{\pi}{6}(U_\star \otimes I) - i\frac{\pi}{4}(U_\star \otimes U_\star)\right),
+  \end{equation}
+  so $U_{15,9}$ is local-unitary equivalent to a single $\mathrm{CZ}$ (or $\mathrm{CNOT}$) gate, with Makhlin invariants $(G_1, G_2) = (0, 1)$.
+  \item[(b)] \textbf{Exact combinatorial weighing matrix $W(15,9)$:} The scaled Pauli transfer matrix $W_{15,9} \coloneqq 3 R_{U_{15,9}}$ has entries exclusively in $\{-1, 0, +1\}$, with exactly $9$ nonzero entries in every row and every column, $W_{15,9} W_{15,9}^T = 9 I_{15}$, $\det(W_{15,9}/3) = +1$, and constant diagonal $(W_{15,9})_{PP} = +1$ for all $15$ non-identity Paulis $P$. Moreover, $U_{15,9}$ achieves exact symplectic Parseval balance: $p_{U_{15,9}}(II) = \frac{3}{8}$, $p_{U_{15,9}}(P) = \frac{1}{24}$ ($\forall P \neq II$), and $1 + \sum_{P\neq II} R_{U_{15,9}}(P,P)^2 = 1 + \frac{5}{3} = 16\sum_P p_{U_{15,9}}(P)^2 = \frac{8}{3}$.
+  \item[(c)] \textbf{Exact gate magic and unconditional superadditive entangling surplus:}
+  \begin{equation}\label{eq:U159-magic}
+    \|R_{U_{15,9}}\|_4^4 = \frac{5}{3}, \qquad \Xi_{16}(U_{15,9}) = \frac{1}{6}, \qquad M_2(U_{15,9}) = \log_2 6 \approx 2.584963\;\text{bits},
+  \end{equation}
+  yielding an unconditional superadditive entangling magic surplus over all product $2$-qubit gates:
+  \begin{equation}\label{eq:surplus-2q}
+    M_2(U_{15,9}) - \max_{U_1, U_2 \in \U(2)} M_2(U_1 \otimes U_2) = \log_2\!\left(\frac{50}{27}\right) \approx +0.888969\;\text{bits}.
+  \end{equation}
+  \item[(d)] \textbf{Clifford-orbit Makhlin dichotomy:} Left-multiplying $U_{15,9}$ by the determinant-$1$ entangling Clifford $C = \mathrm{iSWAP}$ preserves $W(15,9)$ and $\|R_{C U_{15,9}}\|_4^4 = \frac{5}{3}$, while transforming its local-unitary Cartan class from $\mathrm{CZ}$ ($(G_1,G_2) = (0,1)$) to the non-Clifford $\mathrm{XY}$-interaction class $\exp(i c(XX+YY))$ with $\cos(2c) = 1/\sqrt{3}$ and exact Makhlin invariants $(G_1, G_2) = (\frac{1}{9}, \frac{1}{3})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Since $S^\dagger = S$ and $S^2 = X^2+Y^2+Z^2 = 3I$, the operators $I \otimes (3I+S)$ and $S \otimes (I-S)$ are Hermitian and commute. Therefore
+\begin{align*}
+  24\,U_{15,9} U_{15,9}^\dagger
+  &= I \otimes (3I + S)^2 + S^2 \otimes (I - S)^2 \\
+  &= I \otimes (12I + 6S) + 3I \otimes (4I - 2S) = 24\,I \otimes I.
+\end{align*}
+On the $+1$ eigenspace $P_+ = \frac{1}{2}(I + U_\star)$ of the second qubit ($S = +\sqrt{3}$), $U_{15,9}$ acts on the first qubit as
+\[
+  \frac{3 + \sqrt{3}}{2\sqrt{6}}\,I + i\frac{\sqrt{3} - 3}{2\sqrt{6}}\,U_\star
+  = \cos\!\left(\frac{\pi}{12}\right) I - i\sin\!\left(\frac{\pi}{12}\right) U_\star = e^{-i\frac{\pi}{12} U_\star},
+\]
+while on the $-1$ eigenspace $P_- = \frac{1}{2}(I - U_\star)$ ($S = -\sqrt{3}$) it acts as
+\[
+  \frac{3 - \sqrt{3}}{2\sqrt{6}}\,I + i\frac{\sqrt{3} + 3}{2\sqrt{6}}\,U_\star
+  = \sin\!\left(\frac{\pi}{12}\right) I + i\cos\!\left(\frac{\pi}{12}\right) U_\star = e^{+i\frac{5\pi}{12} U_\star}.
+\]
+Because $-\frac{\pi}{12} = \frac{\pi}{6} - \frac{\pi}{4}$ and $+\frac{5\pi}{12} = \frac{\pi}{6} + \frac{\pi}{4}$, this coincides identically with $\exp(i\frac{\pi}{6} U_\star \otimes I - i\frac{\pi}{4} U_\star \otimes U_\star)$, whose eigenvalues are $e^{\pm i\pi/12}, e^{\pm i 5\pi/12}$ (product $1$, so $\det U_{15,9} = 1$). Rotating each qubit by $V \in \SU(2)$ satisfying $V U_\star V^\dagger = Z$ maps $U_{15,9}$ to $e^{i\frac{\pi}{6} Z \otimes I} e^{-i\frac{\pi}{4} Z \otimes Z}$, which is local-unitary equivalent to $\mathrm{CZ} = \mathrm{diag}(1,1,1,-1)$ (whose Makhlin invariants~\cite{Makhlin2002,Kraus2001} are $G_1 = 0, G_2 = 1$).
+
+(b) Write $M = 2\sqrt{6}\,U_{15,9} = 3 I\otimes I + I\otimes S + i S\otimes(I-S) \in M_4(\Z[i])$. Notice that $p_{U_{15,9}}(II) = 3^2/24 = 3/8$ and $p_{U_{15,9}}(P) = 1/24$ for all $15$ non-identity Paulis $P$ (since every non-identity Pauli appears in $M$ with coefficient $\pm 1$ or $\pm i$). By Lemma~\ref{lem:parseval}(c), for every $P \neq II$,
+\[
+  R_{U_{15,9}}(P, P) = \frac{3}{8} + \frac{1}{24}\sum_{Q \neq II} (-1)^{\langle Q, P\rangle} = \frac{3}{8} - \frac{1}{24} = +\frac{1}{3},
+\]
+because $\sum_{Q \in \mathcal{P}_2} (-1)^{\langle Q, P\rangle} = 0$ implies $\sum_{Q \neq II} (-1)^{\langle Q, P\rangle} = -1$. Thus every diagonal entry of $W_{15,9} = 3 R_{U_{15,9}}$ equals $+1$, and $\sum_{P\neq II} R_{U_{15,9}}(P,P)^2 = 15/9 = 5/3$ satisfies~\eqref{eq:parseval} with $16\sum_P p_{U_{15,9}}(P)^2 = 16(\frac{9}{64} + \frac{15}{576}) = \frac{8}{3}$.
+
+To determine all $225$ entries of $W_{15,9}$ analytically from~\eqref{eq:U159-exp}, observe that $S = X+Y+Z$ is fixed by the single-qubit cyclic Clifford $C_3 \colon X \mapsto Y \mapsto Z \mapsto X$, so $U_{15,9}$ commutes with the $9$-element symmetry group $\langle C_3\rangle \times \langle C_3\rangle$. Under this action, the $15$ non-identity Paulis split into exactly three orbits, represented by $I\otimes X$, $X\otimes I$, and $X\otimes X$. Decomposing $X = \frac{1}{\sqrt{3}} U_\star + X_\perp$ with $X_\perp = \frac{1}{3}(2X - Y - Z)$ and $Q_\perp \coloneqq -i U_\star X_\perp = \frac{1}{\sqrt{3}}(Y - Z)$ (which anticommute with $U_\star$ and satisfy $i U_\star Q_\perp = X_\perp$):
+\begin{itemize}
+  \item For $I \otimes X$: since $I \otimes X$ commutes with $U_\star \otimes I$, only $e^{-i\frac{\pi}{4} U_\star\otimes U_\star}$ acts, fixing $I\otimes U_\star$ and sending $I\otimes X_\perp \mapsto -i(U_\star\otimes U_\star)(I\otimes X_\perp) = U_\star \otimes Q_\perp$, giving
+  \[
+    U_{15,9}(I \otimes X) U_{15,9}^\dagger = \frac{1}{3}\Bigl(I \otimes S + S \otimes (Y - Z)\Bigr),
+  \]
+  which has $3 + 3\cdot 2 = 9$ entries in $\{\pm\frac{1}{3}\}$ and $6$ zeros.
+  \item For $X \otimes I$: first $e^{-i\frac{\pi}{4} U_\star\otimes U_\star}$ sends $X_\perp \otimes I \mapsto Q_\perp \otimes U_\star$; then $e^{i\frac{\pi}{6} U_\star\otimes I}$ rotates $Q_\perp$ by $+\frac{\pi}{3}$ around $U_\star$ to $\cos\frac{\pi}{3}\,Q_\perp + \sin\frac{\pi}{3}\,X_\perp = \frac{1}{\sqrt{3}}(X - Z)$, giving
+  \[
+    U_{15,9}(X \otimes I) U_{15,9}^\dagger = \frac{1}{3}\Bigl(S \otimes I + (X - Z) \otimes S\Bigr),
+  \]
+  which again has $3 + 2\cdot 3 = 9$ entries in $\{\pm\frac{1}{3}\}$ and $6$ zeros.
+  \item For $X \otimes X$: multiplying the two conjugated operators and using $S^2 = 3I$, $(X-Z)S = i(X - 2Y + Z)$, and $S(Y-Z) = i(-2X + Y + Z)$ yields
+  \begin{align*}
+    U_{15,9}(X \otimes X) U_{15,9}^\dagger
+    &= \frac{1}{3}\bigl(I\otimes(Y-Z) + (X-Z)\otimes I\bigr) \\
+    &\quad + \frac{1}{9}\Bigl(S\otimes S - (X - 2Y + Z)\otimes(-2X + Y + Z)\Bigr) \\
+    &= \frac{1}{3}\Bigl(I\otimes(Y-Z) + (X-Z)\otimes I \nonumber\\
+    &\qquad\quad + X\otimes X + Y\otimes(-X+Y+Z) + Z\otimes X\Bigr),
+  \end{align*}
+  which has $2 + 2 + 1 + 3 + 1 = 9$ entries in $\{\pm\frac{1}{3}\}$ and $6$ zeros.
+\end{itemize}
+By $\langle C_3\rangle \times \langle C_3\rangle$ equivariance, every row (and, since $W_{15,9}$ is orthogonal up to scale, every column) of $W_{15,9} = 3 R_{U_{15,9}}$ lies in $\{-1,0,+1\}$ with exactly $9$ nonzero entries. Because $R_{U_{15,9}} \in \Ad(\SU(4)) \subset \SO(15)$, both $W_{15,9} W_{15,9}^T = 9 I_{15}$ and $\det(W_{15,9}/3) = +1$ hold automatically; the resulting $15\times 15$ matrix is plotted in Figure~\ref{fig:weighing-magic}(a).
+
+(c) Since $W_{15,9}$ has $15 \times 9 = 135$ entries in $\{\pm 1\}$ and $90$ zeros, $\|R_{U_{15,9}}\|_4^4 = 135/3^4 = 5/3$, giving $\Xi_{16}(U_{15,9}) = (1 + 5/3)/16 = 1/6$ and $M_2(U_{15,9}) = \log_2 6$. Subtracting the exact product ceiling~\eqref{eq:prod2-ceiling} gives $\log_2 6 - \log_2(81/25) = \log_2(50/27)$.
+
+(d) By Lemma~\ref{lem:parseval}(a), left-multiplying by $\mathrm{iSWAP} \in \Cl_2$ ($\det = +1$) leaves $\|R\|_4^4 = 5/3$ and the $W(15,9)$ structure invariant. Passing to the Bell magic basis $Q_B$~\cite{Makhlin2002}, exact Gaussian-integer evaluation of $m = U_B^T U_B$ for $U = \mathrm{iSWAP}\,U_{15,9}$ yields $\Tr(m) = \frac{4}{3}$ and $\Tr(m^2) = \frac{4}{9}$, hence $G_1 = \Tr(m)^2/16 = \frac{1}{9}$ and $G_2 = (\Tr(m)^2 - \Tr(m^2))/4 = \frac{1}{3}$; the spectrum of $m$ is $\{1, 1, e^{i\theta}, e^{-i\theta}\}$ with $\cos\theta = -1/3$, corresponding to the $\mathrm{XY}$ Cartan gate $\exp(ic(XX+YY))$ with $\cos(2c) = 1/\sqrt{3}$.
+\end{proof}
+
+\begin{remark}
+In $80$ independent random Cayley--Riemannian restarts on $\SU(4)$, $11$ runs converged to $\|R_U\|_4^4 = 5/3$ to $14$ decimal places ($1.66666666666667$, realizing $W(15,9)$), $69$ stopped at a higher local minimum ($\approx 1.71293$), and none went below $5/3$. Notably, $U_{15,9}$ beats the $2$-qubit Haar average $\E[\|R_U\|_4^4] = 45/14 \approx 3.2143$ (Theorem~\ref{thm:weingarten}) by nearly a factor of two ($27/14 \approx 1.929\times$), yet remains separated from both the real orthogonal $\Ort(15)$ relaxation ($\le 1.1101$) and the complex $\Z_4$ Weyl--Heisenberg minimum on the \emph{same} Lie group $\SU(4)$ ($\approx 1.3803$), demonstrating an intrinsic adjoint-representation gap (Open Problem~\ref{op:2q-global}).
+\end{remark}
+
+The magic-axis construction~\eqref{eq:U159-exp} extends directly to multi-qubit graph interactions.
+
+\begin{proposition}[Exact $3$-qubit magic-axis chain gate]\label{prop:chain3}
+On $3$ qubits ($d=8$, $N=63$), let $U_\star^{(j)}$ denote $U_\star$ acting on qubit $j \in \{1,2,3\}$, and define
+\begin{equation}\label{eq:chain3}
+  U_{\mathrm{chain}}^{(3)} \coloneqq \exp\!\left(i\frac{\pi}{6}\bigl(U_\star^{(1)} + U_\star^{(3)}\bigr) - i\frac{\pi}{4}\bigl(U_\star^{(1)} U_\star^{(2)} + U_\star^{(2)} U_\star^{(3)}\bigr)\right) \in \SU(8).
+\end{equation}
+Then $6\,U_{\mathrm{chain}}^{(3)} \in M_8(\Z[i])$, its Pauli transfer matrix $R_{U_{\mathrm{chain}}^{(3)}} \in \SO(63)$ has entries exclusively in $\{0, \pm\frac{1}{9}, \pm\frac{2}{9}, \pm\frac{1}{3}, \pm\frac{4}{9}\}$, and
+\begin{equation}\label{eq:chain3-magic}
+  \|R_{U_{\mathrm{chain}}^{(3)}}\|_4^4 = \frac{101}{27}, \qquad
+  \Xi_{64}\bigl(U_{\mathrm{chain}}^{(3)}\bigr) = \frac{2}{27}, \qquad
+  M_2\bigl(U_{\mathrm{chain}}^{(3)}\bigr) = \log_2\!\left(\frac{27}{2}\right) \approx 3.754888\;\text{bits}.
+\end{equation}
+Consequently, $U_{\mathrm{chain}}^{(3)}$ achieves an unconditional superadditive entangling magic surplus of $\log_2(125/54) \approx +1.210897$ bits over all product $3$-qubit gates (whose exact ceiling is $3\log_2(9/5) = \log_2(729/125)$) and beats the canonical $\mathrm{CCZ}$ gate ($\Xi_{64}(\mathrm{CCZ}) = \frac{11}{32}$, $M_2 = \log_2(32/11) \approx 1.5406$ bits) by $\log_2(297/64) \approx +2.2143$ bits.
+\end{proposition}
+
+\begin{proof}
+Using $e^{i\frac{\pi}{6} U_\star} = \frac{1}{2\sqrt{3}}(3I + iS)$ and $e^{-i\frac{\pi}{4} U_\star^{(j)} U_\star^{(k)}} = \frac{1}{3\sqrt{2}}(3I - i S^{(j)} S^{(k)})$, the product of the four commuting factors has denominator $(2\sqrt{3})^2(3\sqrt{2})^2 = 216$ and numerator divisible by $36$ in $M_8(\Z[i])$, reducing to $M_3 \in M_8(\Z[i])$ with $M_3 M_3^\dagger = 36 I_8$ ($U_{\mathrm{chain}}^{(3)} = \frac{1}{6} M_3$). Exact rational evaluation of $R_{ij} = \frac{1}{288}\Tr(M_3 P_i M_3^\dagger P_j)$ over all $63 \times 63$ non-identity $3$-qubit Paulis yields $|R_{ij}| \in \{0, \frac{1}{9}, \frac{2}{9}, \frac{1}{3}, \frac{4}{9}\}$, $\|R\|_4^4 = \frac{101}{27}$, and $\Xi_{64} = (1 + \frac{101}{27})/64 = \frac{128}{27 \cdot 64} = \frac{2}{27}$. Subtracting the exact product ceiling $3\log_2(9/5) = \log_2(729/125)$ yields $\log_2(27/2) - \log_2(729/125) = \log_2(125/54)$, while comparing with $\mathrm{CCZ}$ yields $\log_2(27/2) - \log_2(32/11) = \log_2(297/64)$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact multi-qubit unitary gate-magic hierarchy comparing diagonal benchmarks, exact product ceilings $U_\star^{\otimes n}$, Collins--\'Sniady Haar averages, explicit extremal gates, and Hadamard $2$-design $\Ort(4^n-1)$ relaxations.}
+\label{tab:multiqubit-hierarchy}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clccc@{}}
+\toprule
+Qubits $n$ & Gate / Bound & $\|R_U\|_4^4$ & $\Xi_{4^n}(U)$ & $M_2(U)$ (bits) \\
+\midrule
+$n=1$ & Diagonal $T$ (level-$3$ opt.) & $2$ & $3/4 = 0.750000$ & $0.415037$ \\
+($N=3$) & Haar average $\E[\cdot]$ & $9/5 = 1.800000$ & $7/10 = 0.700000$ & $0.514573$ \\
+& \textbf{Magic reflection $U_\star$ (exact max)} & $\mathbf{11/9 \approx 1.222222}$ & $\mathbf{5/9 \approx 0.555556}$ & $\mathbf{0.847997}$ \\
+& Naive Cauchy--Schwarz ceiling & $1$ & $1/2 = 0.500000$ & $1.000000$ \\
+\midrule
+$n=2$ & Diagonal $\mathrm{CS}$ (level-$3$ opt.) & $6$ & $7/16 = 0.437500$ & $1.192645$ \\
+($N=15$) & Exact product ceiling $U_\star^{\otimes 2}$ & $319/81 \approx 3.938272$ & $25/81 \approx 0.308642$ & $1.695994$ \\
+& Haar average $\E[\cdot]$ & $45/14 \approx 3.214286$ & $59/224 \approx 0.263393$ & $1.924712$ \\
+& \textbf{Weighing gate $U_{15,9}$ ($W(15,9)$)} & $\mathbf{5/3 \approx 1.666667}$ & $\mathbf{1/6 \approx 0.166667}$ & $\mathbf{2.584963}$ \\
+& $\PG(3,2)$ $\Ort(15)$ relaxation & $57/50 = 1.140000$ & $107/800 = 0.133750$ & $2.902389$ \\
+& Naive Cauchy--Schwarz ceiling & $1$ & $1/8 = 0.125000$ & $3.000000$ \\
+\midrule
+$n=3$ & Canonical $\mathrm{CCZ}$ gate & $21$ & $11/32 = 0.343750$ & $1.540568$ \\
+($N=63$) & Diagonal barrier $2(d-1)$ & $14$ & $15/64 = 0.234375$ & $2.093109$ \\
+& Exact product ceiling $U_\star^{\otimes 3}$ & $7271/729 \approx 9.973937$ & $125/729 \approx 0.171468$ & $2.543991$ \\
+& \textbf{Magic-axis chain $U_{\mathrm{chain}}^{(3)}$} & $\mathbf{101/27 \approx 3.740741}$ & $\mathbf{2/27 \approx 0.074074}$ & $\mathbf{3.754888}$ \\
+& Haar average $\E[\cdot]$ & $1323/440 \approx 3.006818$ & $1763/28160 \approx 0.062607$ & $3.997553$ \\
+& $\PG(5,2)$ $\Ort(63)$ relaxation & $679/648 \approx 1.047840$ & $1327/41472 \approx 0.031997$ & $4.965900$ \\
+& Naive Cauchy--Schwarz ceiling & $1$ & $1/32 = 0.031250$ & $5.000000$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_weighing_W159_and_gate_hierarchy.png}
+\caption{(a) Exact $15\times 15$ combinatorial weighing matrix $W_{15,9} = 3 R_{U_{15,9}} \in \{-1,0,+1\}^{15\times 15}$ realized by $U_{15,9} \in \SU(4)$, showing its $3$-block cyclic symmetry, $9$ nonzeros per row and column, and all-$+1$ diagonal. (b) Multi-qubit gate-magic hierarchy $M_2(U)$ for $n = 1, 2, 3$ qubits highlighting the exact superadditive entangling surpluses over the product ceiling $U_\star^{\otimes n}$.}
+\label{fig:weighing-magic}
+\end{figure}
+
+\section{Universal Diagonal Barrier, Depth-2 Cubic--QFT, and Weingarten Laws}
+We now establish three exact theorems governing diagonal gates, structured qudit circuits, and Haar-random unitaries across all dimensions $d \ge 2$.
+
+\begin{theorem}[Sharp universal diagonal-gate magic barrier]\label{thm:diag-barrier}
+Let $U = \mathrm{diag}(e^{i\theta_0}, \dots, e^{i\theta_{d-1}}) \in \U(d)$ be any diagonal unitary gate in dimension $d \ge 2$ (with respect to either the $n$-qubit Pauli basis when $d=2^n$ or the $\Z_d$ Weyl--Heisenberg basis for arbitrary $d \ge 2$). Then
+\begin{equation}\label{eq:diag-lb}
+  \|R_U\|_4^4 \ge 2(d - 1), \qquad \Xi_{d^2}(U) \ge \frac{2d - 1}{d^2}, \qquad M_2(U) \le \log_2\!\left(\frac{d^2}{2d - 1}\right).
+\end{equation}
+Moreover,~\eqref{eq:diag-lb} is sharp and saturated with equality by every canonical third-level Clifford-hierarchy diagonal gate:
+\begin{itemize}
+  \item $d = 2$ ($1$-qubit): the $T$-gate $\mathrm{diag}(1, e^{i\pi/4})$ ($\|R_T\|_4^4 = 2$, $\Xi_4 = 3/4$);
+  \item $d = 3$ ($1$-qutrit): the qutrit $T$-gate $T_3 = \mathrm{diag}(1, \zeta_9, \zeta_9^2)$ with $\zeta_9 = e^{2\pi i/9}$ ($\|R_{T_3}\|_4^4 = 4$, $\Xi_9 = 5/9$);
+  \item $d = 4$ ($2$-qubit Pauli): the controlled-$S$ gate $\mathrm{CS} = \mathrm{diag}(1,1,1,i)$ ($\|R_{\mathrm{CS}}\|_4^4 = 6$, $\Xi_{16} = 7/16$);
+  \item $d = p \ge 5$ (all odd primes): the cubic phase gate $U_3 = \mathrm{diag}(\omega_p^{x^3})$ ($\|R_{U_3}\|_4^4 = 2(p-1)$, $\Xi_{p^2} = (2p-1)/p^2$).
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+Index the basis operators by $(a, b) \in A \times B$ where $A = B = \F_2^n$ (Pauli) or $A = B = \Z_d$ (Weyl--Heisenberg), so $W_{a,b} = X^a Z^b$ with $Z^b$ diagonal. Because $U$ is diagonal, it commutes with every $Z^b$: for $a = 0$ and $b \neq 0$, $U Z^b U^\dagger = Z^b$, so $R_U((0,b),(0,b')) = \delta_{b,b'}$. These $d - 1$ operators contribute exactly $d - 1$ to $\|R_U\|_4^4$.
+
+For each fixed $a \neq 0$ and $b \in B$, the conjugated operator $U X^a Z^b U^\dagger = D_a X^a Z^b$ (where $D_a = \mathrm{diag}(e^{i(\theta_{x+a} - \theta_x)})$ is diagonal) lies strictly in the $d$-dimensional span of $\{X^a Z^{b'} : b' \in B\}$, so $R_U((a,b),(a',b')) = 0$ whenever $a' \neq a$. Each row $(a,b)$ therefore has at most $d$ nonzero entries whose squared moduli sum to $1$. By Cauchy--Schwarz,
+\[
+  \sum_{b' \in B} \bigl|R_U((a,b),(a,b'))\bigr|^4 \ge \frac{1}{d}.
+\]
+Summing over all $d$ choices of $b \in B$ and all $d - 1$ nonzero choices of $a \in A \setminus \{0\}$ gives a second contribution of at least $(d-1)\cdot d \cdot d^{-1} = d - 1$. Adding the two blocks yields $\|R_U\|_4^4 \ge 2(d-1)$ and $\Xi_{d^2}(U) \ge (1 + 2d - 2)/d^2 = (2d-1)/d^2$.
+
+Equality holds if and only if for every $a \neq 0$, the discrete Fourier transform of the relative phase vector $v_a(x) = e^{i(\theta_{x+a}-\theta_x)}$ has constant modulus $d^{-1/2}$:
+\begin{itemize}
+  \item For $d=2$, $T = \mathrm{diag}(1, e^{i\pi/4})$ gives $v_1 = (e^{i\pi/4}, e^{-i\pi/4})$, whose Hadamard transform is $(\cos\frac{\pi}{4}, i\sin\frac{\pi}{4}) = (\frac{1}{\sqrt{2}}, \frac{i}{\sqrt{2}})$, flat of modulus $1/\sqrt{2}$.
+  \item For $d=3$, $T_3 = \mathrm{diag}(1, \zeta_9, \zeta_9^2)$ has $v_1 = (\zeta_9, \zeta_9, \zeta_9^{-2})$. Using $\zeta_9^3 = \omega_3$, its three DFT components satisfy $\frac{1}{3}|\zeta_9 + \zeta_9 \omega_3^k + \zeta_9^{-2} \omega_3^{2k}|^2 = \frac{1}{3}|1 + \omega_3^k + \omega_3^{2k-1}|^2$: for $k=0$ this is $\frac{1}{3}|2 + \omega_3^2|^2 = 1$, for $k=1$ it is $\frac{1}{3}|1 + 2\omega_3|^2 = 1$, and for $k=2$ it is $\frac{1}{3}|1 + \omega_3^2 + 1|^2 = 1$ (since $|2+\omega_3|^2 = 4 - 2 + 1 = 3$). Thus every entry has modulus $1/\sqrt{3}$, and $a=2$ is conjugate to $a=1$, giving $\|R_{T_3}\|_4^4 = 4$.
+  \item For $d=4$, $\mathrm{CS} = \mathrm{diag}(1,1,1,i)$ has $v_a \in \{(1,1,i,-i), (1,i,1,-i), (i,1,1,-i)\}$ (up to permutation) for the three nonzero $a \in \F_2^2$; every Walsh--Hadamard entry $\frac{1}{4}(1 \pm 1 \pm i \mp i)$ equals $\pm\frac{1}{2}$ or $\pm\frac{i}{2}$ of constant modulus $\frac{1}{2}$, giving $\|R_{\mathrm{CS}}\|_4^4 = 6$.
+  \item For any odd prime $p \ge 5$, $U_3 = \mathrm{diag}(\omega_p^{x^3})$ gives $(x+a)^3 - x^3 = 3 a x^2 + 3 a^2 x + a^3$. Since $p \nmid 3a$ for $a \in \F_p^\times$, every Fourier entry is a normalized quadratic Gauss sum of exact modulus $p^{-1/2}$ for all $b' \in \F_p$, giving $\|R_{U_3}\|_4^4 = 2(p-1)$. \qedhere
+\end{itemize}
+\end{proof}
+
+While every diagonal gate is trapped at $\Xi_{d^2}(U) \ge (2d-1)/d^2 = \Theta(1/d)$, sandwiching a single discrete Fourier transform $F_p$ ($F_{jk} = p^{-1/2}\omega_p^{jk}$) between two cubic phase gates immediately collapses $\Xi_{p^2}$ to the optimal $\Theta(1/p^2)$ scaling.
+
+\begin{theorem}[Exact depth-$2$ cubic--QFT gate-magic law]\label{thm:cubic-qft}
+For every odd prime $p \ge 5$, let $U_3 = \mathrm{diag}(\omega_p^{x^3})$ and $G_2 \coloneqq U_3 F_p U_3 \in \U(p)$. Then
+\begin{equation}\label{eq:cubic-qft}
+  \|R_{G_2}\|_4^4 = 3 - \frac{4}{p} + \frac{1}{p^2}, \qquad
+  \Xi_{p^2}(G_2) = \frac{(2p - 1)^2}{p^4}, \qquad
+  M_2(G_2) = 2\log_2\!\left(\frac{p^2}{2p - 1}\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $R_{G_2} = R_{U_3} R_{F_p} R_{U_3}$ and $F_p$ is Clifford with symplectic action $R_{F_p}((a,b),(a',b')) = \delta_{a',b}\delta_{b',-a}$ (up to unit phases), for any $(a,b), (a'',b'') \in \F_p^2 \setminus \{(0,0)\}$,
+\[
+  R_{G_2}\bigl((a,b),(a'',b'')\bigr) = \sum_{b' \in \F_p} R_{U_3}\bigl((a,b),(a,b')\bigr)\,\eta_{a,b'}\,R_{U_3}\bigl((b',-a),(a'',b'')\bigr)
+\]
+for unit phases $\eta_{a,b'}$. Because $R_{U_3}((b',-a),(a'',b'')) = 0$ unless $b' = a''$, \emph{at most one} intermediate index $b' = a''$ contributes, eliminating all cross-interference:
+\[
+  \bigl|R_{G_2}\bigl((a,b),(a'',b'')\bigr)\bigr| = \bigl|R_{U_3}\bigl((a,b),(a,a'')\bigr)\bigr|\cdot \bigl|R_{U_3}\bigl((a'',-a),(a'',b'')\bigr)\bigr|.
+\]
+From the quadratic Gauss-sum modulus proved in Theorem~\ref{thm:diag-barrier}, we partition $(a,a'')$ into three disjoint blocks:
+\begin{enumerate}
+  \item $a \neq 0$ and $a'' \neq 0$: $(p-1)^2 p^2$ entries, each of exact modulus $p^{-1/2}\cdot p^{-1/2} = p^{-1}$, contributing $(p-1)^2 p^2 / p^4 = (1 - 1/p)^2$.
+  \item $a = 0, b \neq 0$: the first factor forces $a'' = b \neq 0$ (modulus $1$), and the second has modulus $p^{-1/2}$ for all $p$ values of $b''$; these $(p-1)p$ entries contribute $(p-1)p/p^2 = 1 - 1/p$.
+  \item $a \neq 0, a'' = 0$: the second factor forces $b'' = -a$ (modulus $1$), and the first has modulus $p^{-1/2}$ for all $p$ values of $b$; these $(p-1)p$ entries contribute $1 - 1/p$.
+\end{enumerate}
+Summing the three blocks gives $\|R_{G_2}\|_4^4 = (1 - 1/p)^2 + 2(1 - 1/p) = 3 - 4/p + 1/p^2$, and $\Xi_{p^2}(G_2) = (1 + 3 - 4/p + 1/p^2)/p^2 = (4p^2 - 4p + 1)/p^4 = (2p-1)^2/p^4$.
+\end{proof}
+
+Finally, we compute the exact Haar-random benchmark $\E_{U\sim\U(d)}[\|R_U\|_4^4]$ for both $n$-qubit Pauli and odd-$d$ Weyl--Heisenberg transfer matrices, revealing a striking exact cancellation of the $O(d^{-2})$ finite-size correction in both families.
+
+\begin{theorem}[Exact Collins--\'Sniady Weingarten Haar laws]\label{thm:weingarten}
+Let $U$ be drawn from the normalized Haar measure on $\U(d)$.
+\begin{enumerate}
+  \item[(a)] \textbf{$n$-qubit Pauli transfer matrix ($d = 2^n$):} For $d = 2$ ($n = 1$), $\E[\|R_U\|_4^4] = \frac{9}{5}$ and $\E[\Xi_4(U)] = \frac{7}{10}$. For every $d = 2^n \ge 4$ ($n \ge 2$),
+  \begin{align}\label{eq:wg-pauli}
+    \E_{U \sim \U(d)}\!\left[\|R_U\|_4^4\right] &= \frac{3(d^2 - 1)(d^2 - 8)}{d^2(d^2 - 9)} = 3 + \frac{24}{d^2(d^2 - 9)}, \nonumber\\
+    \E_{U \sim \U(d)}\!\left[\Xi_{d^2}(U)\right] &= \frac{4(d^4 - 9d^2 + 6)}{d^4(d^2 - 9)}.
+  \end{align}
+  \item[(b)] \textbf{Odd-$d$ Weyl--Heisenberg transfer matrix ($d \ge 3$):} For every odd $d \ge 3$ (including $d = 3$),
+  \begin{align}\label{eq:wg-wh}
+    \E_{U \sim \U(d)}\!\left[\|R_U\|_4^4\right] &= \frac{2(d^2 - 1)(d^2 - 3)}{d^2(d^2 - 4)} = 2 + \frac{6}{d^2(d^2 - 4)}, \nonumber\\
+    \E_{U \sim \U(d)}\!\left[\Xi_{d^2}(U)\right] &= \frac{3(d^4 - 4d^2 + 2)}{d^4(d^2 - 4)}.
+  \end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By unitary invariance of the Haar measure, $\E[|R_U(P,Q)|^4]$ is independent of the choice of non-identity basis elements $P, Q$ (since every non-identity $n$-qubit Pauli is unitarily conjugate to $\mathrm{diag}(I_{d/2}, -I_{d/2})$, and every non-identity odd-$d$ WH operator of prime order---and in general any $W_\alpha$ with $\Tr(W_\alpha^k) = 0$ for $k = \pm 1, \pm 2$, which holds for every $\alpha \neq 0$ when $d \ge 3$ is odd---has identical fourth-moment cycle traces). By the Collins--\'Sniady Weingarten formula~\cite{Collins2003,Collins2006}, for $A_1=A_2=P$, $A_3=A_4=P^\dagger$ and $B_1=B_2=Q^\dagger$, $B_3=B_4=Q$,
+\begin{equation}\label{eq:cs-formula}
+  \E\bigl[|R_U(P,Q)|^4\bigr] = \frac{1}{d^4}\sum_{\sigma,\tau \in S_4} \Wg(\sigma^{-1}\tau, d)\,\Tr_\sigma(A_1,A_2,A_3,A_4)\,\Tr_\tau(B_1,B_2,B_3,B_4),
+\end{equation}
+where $\Wg(\pi, d) = (4!)^{-2}\sum_{\lambda \vdash 4,\; \ell(\lambda) \le d} (\dim\lambda)^2 s_\lambda(1^d)^{-1} \chi^\lambda(\pi)$ sums over partitions $\lambda$ of $4$ with at most $d$ rows, and $\Tr_\sigma(A_1,\dots,A_4) = \prod_{c \in \mathrm{cyc}(\sigma)} \Tr(\prod_{i \in c} A_i)$.
+
+\emph{Case (a) (Pauli, $A_i = P$, $P^2 = I$, $\Tr P = 0$):} A permutation $\sigma \in S_4$ has $\Tr_\sigma \neq 0$ if and only if every cycle of $\sigma$ has even length, leaving the $3$ double transpositions $(2,2)$ (each with $\Tr_\sigma = d^2$) and the $6$ four-cycles $(4)$ (each with $\Tr_\sigma = d$). Evaluating the exact $9 \times 9$ quadratic form $\sum_{\sigma,\tau} \Wg(\sigma^{-1}\tau,d)\Tr_\sigma\Tr_\tau$ via the five $S_4$ Schur dimensions $s_{(4)}(1^d) = \binom{d+3}{4}$, $s_{(3,1)}(1^d) = \frac{d(d^2-1)(d+2)}{8}$, $s_{(2,2)}(1^d) = \frac{d^2(d^2-1)}{12}$, $s_{(2,1,1)}(1^d) = \frac{d(d^2-1)(d-2)}{8}$, and $s_{(1^4)}(1^d) = \binom{d}{4}$:
+\begin{itemize}
+  \item For $d \ge 4$ (all five irreps active), the exact character sum simplifies to
+  \[
+    \E\bigl[|R_U(P,Q)|^4\bigr] = \frac{3(d^2 - 8)}{d^2(d^2-1)(d^2-9)}.
+  \]
+  Multiplying by $(d^2-1)^2$ gives $\frac{3(d^2-1)(d^2-8)}{d^2(d^2-9)} = 3 + \frac{24}{d^2(d^2-9)}$ via $(d^2-1)(d^2-8) = d^2(d^2-9) + 8$.
+  \item For $d = 2$, only the three irreps with $\ell(\lambda) \le 2$ contribute ($(4)$, $(3,1)$, $(2,2)$), yielding $\E[|R_U(P,Q)|^4] = \frac{1}{5}$ (matching the uniform $S^2$ fourth moment $\int_{-1}^1 t^4 \frac{dt}{2} = \frac{1}{5}$) and $\E[\|R_U\|_4^4] = 9/5$, $\E[\Xi_4] = 7/10$.
+\end{itemize}
+
+\emph{Case (b) (Odd-$d$ WH, $d \ge 3$):} Because $d$ is odd and $d \ge 3$, a cycle $c$ of length $\le 4$ has $\Tr(\prod_{i\in c} A_i) = d$ if and only if its net exponent $(\#\{0,1\}\cap c) - (\#\{2,3\}\cap c)$ equals $0$ (otherwise it is $\pm 1$ or $\pm 2$, neither divisible by odd $d \ge 3$). The active permutations are the $2$ double transpositions pairing $\{0,1\}$ with $\{2,3\}$ (each with $\Tr_\sigma = d^2$) and the $4$ four-cycles with zero net weight (each with $\Tr_\sigma = d$), for $6$ active permutations in total. Summing~\eqref{eq:cs-formula} over these $6\times 6$ pairs for $\ell(\lambda) \le 4$ gives $\E[|R_U(P,Q)|^4] = \frac{2(d^2-3)}{d^2(d^2-1)(d^2-4)}$. At $d = 3$ (truncating to $\ell(\lambda) \le 3$, i.e.\ omitting $(1^4)$), the exact formula yields $\E[\|R_U\|_4^4] = \frac{(d^2-1)(11d^3 - 29d + 6)}{6 d^3 (d^2-4)}$, which evaluates at $d=3$ to $\frac{8 \cdot 216}{6 \cdot 27 \cdot 5} = \frac{32}{15}$, coinciding identically with $\frac{2(9-1)(9-3)}{9(9-4)} = \frac{32}{15}$. Multiplying by $(d^2-1)^2$ and applying $(d^2-1)(d^2-3) = d^2(d^2-4) + 3$ yields~\eqref{eq:wg-wh} for every odd $d \ge 3$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact comparison of diagonal barriers (Theorem~\ref{thm:diag-barrier}), depth-$2$ cubic--QFT gates (Theorem~\ref{thm:cubic-qft}), Weingarten Haar averages (Theorem~\ref{thm:weingarten}), and extremal unitary transfer norms across dimensions $d = 2, 3, 4, 5, 7, 8, 11$.}
+\label{tab:qudit-weingarten}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clcccc@{}}
+\toprule
+$d$ & Basis & Diagonal opt.\ $2(d-1)$ & Depth-$2$ $U_3 F_p U_3$ & Haar $\E[\|R_U\|_4^4]$ & Best unitary $\|R_U\|_4^4$ \\
+\midrule
+$2$  & Pauli ($N=3$)  & $2$ ($T$)             & --- & $9/5 = 1.8000$        & $11/9 \approx 1.2222$ ($U_\star$, exact) \\
+$3$  & WH ($N=8$)     & $4$ ($T_3$)           & --- & $32/15 \approx 2.1333$& $\approx 1.2266$ (Riemannian) \\
+$4$  & Pauli ($N=15$) & $6$ ($\mathrm{CS}$)   & --- & $45/14 \approx 3.2143$& $5/3 \approx 1.6667$ ($U_{15,9}$) \\
+$5$  & WH ($N=24$)    & $8$ ($U_3$)           & $56/25 = 2.2400$   & $352/175 \approx 2.0114$ & $\approx 1.4268$ (Riemannian) \\
+$7$  & WH ($N=48$)    & $12$ ($U_3$)          & $120/49 \approx 2.4490$ & $1472/735 \approx 2.0027$ & --- \\
+$8$  & Pauli ($N=63$) & $14$                  & --- & $1323/440 \approx 3.0068$ & $101/27 \approx 3.7407$ ($U_{\mathrm{chain}}^{(3)}$) \\
+$11$ & WH ($N=120$)   & $20$ ($U_3$)          & $320/121 \approx 2.6446$ & $9440/4719 \approx 2.0004$ & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_weingarten_diagonal_and_cubic_qft.png}
+\caption{(a) Transfer-matrix $\ell^4$-norm $\|R_U\|_4^4$ across dimension $d$: universal diagonal barrier $2(d-1)$ saturated by level-$3$ Clifford-hierarchy gates ($T$, $T_3$, $\mathrm{CS}$, $U_3$), exact Pauli and Weyl--Heisenberg Weingarten Haar curves, depth-$2$ cubic--QFT gates $3 - 4/p + 1/p^2$, exact extremal Pauli gates ($U_\star$, $U_{15,9}$), and Riemannian WH minima. (b) Log-log decay of the finite-size Weingarten excess above the Gaussian limits ($3$ for Pauli, $2$ for WH), demonstrating exact $O(d^{-2})$ cancellation and pure $O(d^{-4})$ scaling ($24 d^{-4}$ and $6 d^{-4}$) in contrast to the $O(d^{-2})$ Hadamard-parity gap of $\PG(2n-1,2)$ orthogonal matrices.}
+\label{fig:weingarten}
+\end{figure}
+
+\section{Formal Verification and Reproducibility}
+To guarantee zero floating-point illusions and complete independent reproducibility, every algebraic theorem, matrix identity, and rational table entry in this paper is independently certified across three layers in the public MIT-licensed companion repository (\url{https://github.com/lluiseriksson/unitary-gate-magic-hadamard-weighing}):
+\begin{enumerate}
+  \item \textbf{Standalone zero-import Lean~4.36.0 formalization:} The module \nolinkurl{lean/UnitaryGateMagicHadamard.lean} compiles cleanly under \texttt{lean -DwarningAsError=true} with $32$ machine-checked theorems covering the quaternionic $S_4$-identity, the seven-square positive-integer SOS decomposition~\eqref{eq:sos-7sq}, the unconditional global $\SO(3)$ lower bound $11/9$ and complete three-orbit zero classification, the Hadamard $2$-design orthogonality and $\ell^4$-gap identities, the Mantel $N \equiv 2 \pmod 4$ defect, conference vs.\ Householder dominance, the exact $15 \times 15$ weighing matrix $W_{15,9}$ and its superadditive magic surplus, the $3$-qubit chain gate surplus, the depth-$2$ cubic--QFT identity, and the Weingarten $O(d^{-2})$-cancellation identities. Exhaustive \texttt{\#print axioms} audits across all $32$ theorems confirm zero \texttt{sorryAx} and zero \texttt{Classical.choice}.
+  \item \textbf{AST-audited zero-float exact-$\Q$, $\Q(i)$, and cyclotomic $\Z[\zeta_m]$ verification suite:} The standalone script \nolinkurl{verify_unitary_gate_magic.py} parses its own AST to assert zero floating-point/complex literals and zero floating-point division (\texttt{ast.Div}) operators, then executes $16$ exact checks (\texttt{C01}--\texttt{C16}) verifying all matrix constructions, $W_{15,9}$ exact determinant $+1$, Makhlin invariants $(0,1) \leftrightarrow (1/9,1/3)$, qutrit $T_3$ in $\Z[\zeta_9]$, full $24\times 24$ depth-$2$ cubic--QFT in $\Z[\zeta_5]$, exact Collins--\'Sniady $S_4$ Weingarten formulas, and rational Mirsky--parity brackets, outputting a deterministic SHA-256 certificate in \nolinkurl{MANIFEST.json}.
+  \item \textbf{Adversarial test suite and reproducible STIX figures:} The suite \nolinkurl{tests/test_adversarial.py} stress-tests random $\SO(3)$, $\Ort(N)$, diagonal gates, prime cubic--QFT circuits, exponential factorizations, and Haar Monte Carlo moments against all proven bounds, while \nolinkurl{figures/generate_figures.py} regenerates all three $300$-DPI STIX figures deterministically.
+\end{enumerate}
+
+\section{Open Problems}
+Our results expose three sharp structural frontiers connecting unitary Lie groups, combinatorial designs, and quantum resource theory:
+
+\begin{openproblem}[Global optimality of the $2$-qubit weighing-matrix gate $U_{15,9}$]\label{op:2q-global}
+Prove or refute that $\min_{U \in \SU(4)} \|R_U^{\mathrm{Pauli}_2}\|_4^4 = \frac{5}{3}$ (equivalently, $\max_{U \in \U(4)} M_2(U) = \log_2 6$), achieved uniquely up to the two-qubit Clifford double coset $\Cl_2 U_{15,9} \Cl_2$. More generally, for which $n \ge 3$ does the adjoint image $\Ad(\SU(2^n)) \subset \SO(4^n-1)$ contain an exact combinatorial weighing matrix $W(4^n-1, w)$?
+\end{openproblem}
+
+\begin{openproblem}[Adjoint Lie-group realizability gap at Hadamard dimensions]\label{op:lie-gap}
+For odd prime $d \ge 3$, the order $N = d^2 - 1$ is divisible by $8$, so real Hadamard matrices $H_N \in \Ort(N)$ with $\|H_N/\sqrt{N}\|_4^4 = 1$ exist (e.g.\ $H_8$ for the qutrit $d=3$). Yet numerical Riemannian optimization over $\U(d)$ yields strictly larger values ($\approx 1.22664$ at $d=3$, $1.42678$ at $d=5$, $1.49320$ at $d=6$). Prove an unconditional algebraic lower bound $\min_{U \in \U(d)} \|R_U^{\mathrm{WH}_d}\|_4^4 > 1$ for all $d \ge 3$ (exploiting the preservation of associative multiplication or Lie structure constants in $\Ad(\SU(d))$), and determine $\liminf_{d\to\infty} \min_{U \in \U(d)} \|R_U\|_4^4$.
+\end{openproblem}
+
+\begin{openproblem}[Sharp asymptotic $\ell^4$-flatness constants on $\Ort(N)$]\label{op:ort-constants}
+Determine the exact asymptotic constants
+\[
+  c_{\mathrm{odd}} \coloneqq \liminf_{N\text{ odd}} N\Bigl(\min_{O \in \Ort(N)} \|O\|_4^4 - 1\Bigr), \qquad
+  c_{2\bmod 4} \coloneqq \liminf_{N \equiv 2 \pmod 4} N\Bigl(\min_{O \in \Ort(N)} \|O\|_4^4 - 1\Bigr).
+\]
+Theorem~\ref{thm:mirsky-parity} and Proposition~\ref{prop:design-hierarchy} prove $3 - 2\sqrt{2} \le c_{\mathrm{odd}} \le 4$ (with empirical $\Ort(15)$ suggesting $c_{\mathrm{odd}} \le 1.66$) and $(\sqrt{1+\sqrt{2}}-1)^2 \le c_{2\bmod 4} \le 1$; in particular, is $\frac{N}{N-1}$ the exact global minimum on $\Ort(N)$ whenever a symmetric conference matrix $C_N$ exists, and what replaces it at non-existence orders such as $N = 22$?
+\end{openproblem}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

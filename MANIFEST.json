@@ -1,0 +1,188 @@
+{
+  "all_passed": true,
+  "cert_sha256": "b8dbb9290d9a5324eea616d275c34ad6c013ab851e15a78f9e05a4edef1f8cfc",
+  "checks": [
+    {
+      "bad_calls": 0,
+      "div_nodes": 0,
+      "float_lits": 0,
+      "id": "C01",
+      "name": "AST purity (zero floats, zero complex, zero ast.Div)",
+      "passed": true
+    },
+    {
+      "checked_points": 875,
+      "id": "C02",
+      "name": "Quaternionic SO(3) S4-identity & 11/9 lower bound on 875 lattice points",
+      "passed": true
+    },
+    {
+      "id": "C03",
+      "name": "7-square positive-integer SOS certificate & exact 3-orbit zero classification",
+      "passed": true,
+      "zeros_count_in_grid": 8
+    },
+    {
+      "id": "C04",
+      "l4": "11/9",
+      "name": "1-qubit magic reflection U_* = (X+Y+Z)/sqrt(3): R = 2/3 J - I, ||R||_4^4 = 11/9, Xi_4 = 5/9",
+      "passed": true,
+      "xi4": "5/9"
+    },
+    {
+      "O15_l4": "57/50",
+      "id": "C05",
+      "name": "Hadamard 2-design PG(3,2) exact O(15) matrix (57/50) & n-qubit rational hierarchy",
+      "passed": true,
+      "table": {
+        "3": "11/9",
+        "15": "57/50",
+        "63": "679/648",
+        "255": "9375/9248"
+      }
+    },
+    {
+      "conference_l4": {
+        "6": "6/5",
+        "14": "14/13",
+        "18": "18/17"
+      },
+      "householder5_l4": "29/25",
+      "id": "C06",
+      "name": "Paley symmetric conference matrices C_6, C_14, C_18 (N/(N-1)) & Householder O(5) (29/25)",
+      "passed": true
+    },
+    {
+      "PG22_l4": "(76/49) + (-12/49)*sqrt(2)",
+      "PG23_l4": "(317/169) + (-80/169)*sqrt(3)",
+      "id": "C07",
+      "name": "Exact Q(sqrt(2)) Fano PG(2,2) (76-12sqrt2)/49 & Q(sqrt(3)) PG(2,3) (317-80sqrt3)/169",
+      "passed": true
+    },
+    {
+      "det_R": "1",
+      "entries": [
+        -1,
+        0,
+        1
+      ],
+      "id": "C08",
+      "l4": "5/3",
+      "name": "Exact 2-qubit gate U_{15,9} in SU(4): W(15,9) in {-1,0,+1}, det=+1, ||R||_4^4=5/3, Xi_16=1/6",
+      "passed": true,
+      "surplus_ratio": "50/27",
+      "xi16": "1/6"
+    },
+    {
+      "id": "C09",
+      "name": "Exact Makhlin Clifford-orbit dichotomy: U_{15,9} (0,1) <-> Clifford-shifted (1/9, 1/3)",
+      "orbit_invariants": [
+        [
+          "I",
+          "0",
+          "1"
+        ],
+        [
+          "iSWAP",
+          "-1/9",
+          "-1/3"
+        ],
+        [
+          "IZ*CNOT",
+          "-1/9",
+          "-1/3"
+        ],
+        [
+          "iSWAP*IZ*CNOT",
+          "1/9",
+          "1/3"
+        ],
+        [
+          "IZ*CNOT*iSWAP",
+          "1/9",
+          "1/3"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "C10",
+      "l4": "101/27",
+      "name": "Exact 3-qubit magic-axis chain gate U_chain^(3): ||R||_4^4 = 101/27, Xi_64 = 2/27",
+      "passed": true,
+      "unique_abs_R": [
+        "0",
+        "1/9",
+        "2/9",
+        "1/3",
+        "4/9"
+      ],
+      "xi64": "2/27"
+    },
+    {
+      "CS_l4": "6",
+      "cubic_l4": {
+        "5": "8",
+        "7": "12"
+      },
+      "id": "C11",
+      "name": "Sharp diagonal barrier 2(d-1): exact saturation by T (2), qutrit T_3 (4), CS (6), cubic U_3 (p=5,7)",
+      "passed": true,
+      "qutrit_T3_l4": "4"
+    },
+    {
+      "expected": "56/25",
+      "id": "C12",
+      "name": "Exact Z[zeta_5] full 24x24 transfer matrix of depth-2 cubic-QFT U_3 F_5 U_3 = 56/25",
+      "p5_l4": "56/25",
+      "passed": true
+    },
+    {
+      "id": "C13",
+      "name": "Exact Collins-Sniady S_4 Weingarten Haar laws (Pauli d=2,4,8,16 & WH d=3,5,7,11)",
+      "passed": true,
+      "pauli": {
+        "2": "9/5",
+        "4": "45/14",
+        "8": "1323/440",
+        "16": "23715/7904"
+      },
+      "wh": {
+        "3": "32/15",
+        "5": "352/175",
+        "7": "1472/735",
+        "11": "9440/4719"
+      }
+    },
+    {
+      "certified_lower_bounds": {
+        "3": "1 + 120409/3000000",
+        "5": "1 + 2209/78125",
+        "6": "1 + 218089/6000000",
+        "7": "1 + 149769/7000000",
+        "10": "1 + 3969/156250",
+        "14": "1 + 269361/14000000",
+        "15": "1 + 13467/1250000",
+        "63": "1 + 18769/7000000"
+      },
+      "id": "C14",
+      "name": "Exact rational brackets for universal Mirsky Hadamard-parity lower bound (odd & 2 mod 4)",
+      "passed": true
+    },
+    {
+      "diag_sq_sum": "5/3",
+      "id": "C15",
+      "name": "Symplectic Parseval identity on diagonal of R_{U159}: 1 + sum R(P,P)^2 = 16 sum p_U^2 = 8/3",
+      "passed": true,
+      "sum_p2": "1/6"
+    },
+    {
+      "id": "C16",
+      "name": "Complete exact rational ordering across 1-, 2-, 3-qubit & qutrit/ququint hierarchies",
+      "passed": true
+    }
+  ],
+  "passed_count": 16,
+  "suite": "unitary-gate-magic-hadamard-weighing",
+  "total_count": 16
+}
