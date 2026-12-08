@@ -207,3 +207,78 @@ def test_manifest_json_valid_if_present():
         assert data["all_passed"] is True
         assert data["passed_count"] == 16
         assert len(data["cert_sha256"]) == 64
+
+
+def test_v101_numerical_tables_and_four_class_makhlin_hierarchy():
+    # Theorem 4.1 asymptotic constants
+    odd_lim = (math.sqrt(2.0) - 1.0) ** 2
+    two_mod4_lim = (math.sqrt(1.0 + math.sqrt(2.0)) - 1.0) ** 2
+    assert f"{odd_lim:.5f}" == "0.17157"
+    assert f"{two_mod4_lim:.5f}" == "0.30667"
+
+    # Table 1 exact 6-decimal Mirsky LBs
+    expected_table1 = {
+        3: "1.040316",
+        5: "1.028333",
+        6: "1.036487",
+        7: "1.021477",
+        10: "1.025499",
+        11: "1.014376",
+        13: "1.012325",
+        14: "1.019288",
+        15: "1.010783",
+        63: "1.002686",
+        255: "1.000671",
+    }
+    for N, exp_str in expected_table1.items():
+        CN = (1.0 - 1.0 / N) if (N % 2 == 1) else (2.0 * (1.0 - 2.0 / N))
+        lb = 1.0 + ((math.sqrt(1.0 + math.sqrt(CN)) - 1.0) ** 2) / N
+        assert f"{lb:.6f}" == exp_str, (N, f"{lb:.6f}", exp_str)
+
+    # Table 2 n=3 values (exact Weingarten formula + PG(5,2))
+    import verify_unitary_gate_magic as vmod
+    from fractions import Fraction
+    c13 = vmod.check_c13_weingarten_haar_exact()
+    assert c13["passed"]
+    # Exact PG(5,2) (N=63, s=4): ||O||_4^4 = 679/648 -> Xi_64 = (1 + 679/648)/64 = 1327/41472
+    m2_pg52 = -math.log2(1327.0 / 41472.0)
+    assert f"{m2_pg52:.6f}" == "4.965897"
+    # Exact n=3 (d=8) Haar E[Xi_64] = (1 + 3*(63)*(56)/(64*55))/64
+    n3_mean = Fraction(c13["pauli"][8])
+    m2_haar_n3 = -math.log2(float((1 + n3_mean) / 64))
+    assert f"{m2_haar_n3:.6f}" == "3.997543"
+
+    # Exact 4-class Makhlin hierarchy + Cartan canonical verification
+    c09 = vmod.check_c09_makhlin_clifford_orbit_dichotomy()
+    assert c09["passed"]
+    inv_map = {nm: (g1, g2) for nm, g1, g2 in c09["orbit_invariants"]}
+    assert inv_map["I"] == ("0", "1")
+    assert inv_map["IS*SWAP"] == ("0", "-1")
+    assert inv_map["IS*CNOT"] == ("1/9", "1/3")
+    assert inv_map["IS*CZ"] == ("1/9", "1/3")
+    assert inv_map["iSWAP"] == ("-1/9", "-1/3")
+
+    # Verify Cartan exp(i(c2(XX+YY) - (pi/4)ZZ)) with cos(2c2)=sqrt(2/3) has (G1,G2)=(-1/9,-1/3)
+    from scipy.linalg import expm
+    SX = np.array([[0, 1], [1, 0]], dtype=complex)
+    SY = np.array([[0, -1j], [1j, 0]], dtype=complex)
+    SZ = np.array([[1, 0], [0, -1]], dtype=complex)
+    XX, YY, ZZ = np.kron(SX, SX), np.kron(SY, SY), np.kron(SZ, SZ)
+    QB = np.array([[1, 0, 0, 1j], [0, 1j, 1, 0], [0, 1j, -1, 0], [1, 0, 0, -1j]], dtype=complex) / math.sqrt(2.0)
+
+    def makhlin_np(U):
+        UB = QB.conj().T @ U @ QB
+        m = UB.T @ UB
+        tr_m = np.trace(m)
+        tr_m2 = np.trace(m @ m)
+        return (tr_m**2) / 16.0, (tr_m**2 - tr_m2) / 4.0
+
+    c1 = 0.5 * math.acos(1.0 / math.sqrt(3.0))
+    U_c1 = expm(1j * c1 * (XX + YY))
+    g1_1, g2_1 = makhlin_np(U_c1)
+    assert abs(g1_1 - 1.0 / 9.0) < 1e-12 and abs(g2_1 - 1.0 / 3.0) < 1e-12
+
+    c2 = 0.5 * math.acos(math.sqrt(2.0 / 3.0))
+    U_c2 = expm(1j * (c2 * (XX + YY) - (math.pi / 4.0) * ZZ))
+    g1_2, g2_2 = makhlin_np(U_c2)
+    assert abs(g1_2 - (-1.0 / 9.0)) < 1e-12 and abs(g2_2 - (-1.0 / 3.0)) < 1e-12

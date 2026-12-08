@@ -1,6 +1,6 @@
 {
   "all_passed": true,
-  "cert_sha256": "b8dbb9290d9a5324eea616d275c34ad6c013ab851e15a78f9e05a4edef1f8cfc",
+  "cert_sha256": "b5c73dff8c735adaaaf292fd970fd7b781c7e749c34438fbec335de819e59382",
   "checks": [
     {
       "bad_calls": 0,
@@ -75,7 +75,7 @@
     },
     {
       "id": "C09",
-      "name": "Exact Makhlin Clifford-orbit dichotomy: U_{15,9} (0,1) <-> Clifford-shifted (1/9, 1/3)",
+      "name": "Exact 4-class Makhlin Clifford-orbit hierarchy on Cl_2 U_{15,9} Cl_2: (0,1), (0,-1), (+1/9,+1/3), (-1/9,-1/3)",
       "orbit_invariants": [
         [
           "I",
@@ -83,24 +83,24 @@
           "1"
         ],
         [
+          "IS*SWAP",
+          "0",
+          "-1"
+        ],
+        [
+          "IS*CNOT",
+          "1/9",
+          "1/3"
+        ],
+        [
+          "IS*CZ",
+          "1/9",
+          "1/3"
+        ],
+        [
           "iSWAP",
           "-1/9",
           "-1/3"
-        ],
-        [
-          "IZ*CNOT",
-          "-1/9",
-          "-1/3"
-        ],
-        [
-          "iSWAP*IZ*CNOT",
-          "1/9",
-          "1/3"
-        ],
-        [
-          "IZ*CNOT*iSWAP",
-          "1/9",
-          "1/3"
         ]
       ],
       "passed": true

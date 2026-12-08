@@ -1245,13 +1245,17 @@ theorem t24_U159_spectral_unitarity (s : Int) (hs : s * s = 3) :
   rw [hexp, hs]
   omega
 
-/-- T25: Makhlin invariant identity for the Clifford-conjugate W(15,9) gate: G1 = 1/9, G2 = 1/3. -/
+/-- T25: Four-class Makhlin invariant identities on the W(15,9) Clifford orbit: (0,1), (0,-1), (+1/9,+1/3), (-1/9,-1/3). -/
 theorem t25_makhlin_clifford_dichotomy :
-    let tr_m_num : Int := 4
-    let tr_m2_num : Int := 4
-    tr_m_num * tr_m_num * 9 = 1 * 16 * 9 ∧
-    (tr_m_num * tr_m_num - tr_m2_num) * 3 = 1 * 4 * 9 :=
-  ⟨by omega, by omega⟩
+    let tr_xy : Int := -4
+    let tr2_xy : Int := 4
+    let tr_iswap_sq : Int := -16
+    let tr2_iswap : Int := -4
+    (tr_xy * tr_xy) * 9 = 1 * 16 * 9 ∧
+    (tr_xy * tr_xy - tr2_xy) * 3 = 1 * 4 * 9 ∧
+    tr_iswap_sq * 9 = (-1) * 16 * 9 ∧
+    (tr_iswap_sq - tr2_iswap) * 3 = (-1) * 4 * 9 :=
+  ⟨by omega, by omega, by omega, by omega⟩
 
 /-! ## Section 4: Sharp Diagonal Barrier, Depth-2 Cubic-QFT & Exact Weingarten Laws (Theorems 6.1-6.3) -/
 

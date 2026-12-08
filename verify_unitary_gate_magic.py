@@ -574,47 +574,61 @@ def check_c09_makhlin_clifford_orbit_dichotomy() -> dict:
 
     # First check det(M) = 24^2 = 576 (so U_{15,9} in SU(4)!)
     G1_a, G2_a = makhlin_from_scaled_unitary(M, 24)
-    # Apply 2-qubit Clifford CNOT (det = -1, multiply by i on qubit? Better: i*CNOT has det = +1!)
+    # Exact 4-class Makhlin hierarchy on Cl_2 * U_{15,9} * Cl_2 (all det = +1 in SU(4), all W(15,9)):
+    #   S_phase = diag(1, i) => det(I x S_phase) = i^2 = -1, so (I x S_phase) * {SWAP, CNOT, CZ} all have det = +1!
+    #   (1) I * U_{15,9}:                  (G1, G2) = (0, 1)       [CZ class]
+    #   (2) (I x S) * SWAP * U_{15,9}:     (G1, G2) = (0, -1)      [DCNOT class]
+    #   (3) (I x S) * CNOT * U_{15,9}:     (G1, G2) = (1/9, 1/3)   [exp(i c (XX+YY)), cos(2c)=1/sqrt(3)]
+    #       (I x S) * CZ * U_{15,9}:       (G1, G2) = (1/9, 1/3)
+    #   (4) iSWAP * U_{15,9}:              (G1, G2) = (-1/9, -1/3) [exp(i(c2(XX+YY)-(pi/4)ZZ)), cos(2c2)=sqrt(2/3)]
     CNOT = [
         [qi(1), qi(0), qi(0), qi(0)],
         [qi(0), qi(1), qi(0), qi(0)],
         [qi(0), qi(0), qi(0), qi(1)],
         [qi(0), qi(0), qi(1), qi(0)],
     ]
-    # Multiply by exp(i pi/4)? No, (I x S_phase) CNOT has det = i * (-1)? Wait: CNOT has det -1, diag(1,1,1,-1) CZ has det -1,
-    # so CZ @ CNOT has det = +1! Better: H_2 = (X+Z)/sqrt(2), or use CZ_CNOT = CNOT @ SWAP (det=+1) or iSWAP (det=+1)!
+    CZ = [
+        [qi(1), qi(0), qi(0), qi(0)],
+        [qi(0), qi(1), qi(0), qi(0)],
+        [qi(0), qi(0), qi(1), qi(0)],
+        [qi(0), qi(0), qi(0), qi(-1)],
+    ]
+    SWAP = [
+        [qi(1), qi(0), qi(0), qi(0)],
+        [qi(0), qi(0), qi(1), qi(0)],
+        [qi(0), qi(1), qi(0), qi(0)],
+        [qi(0), qi(0), qi(0), qi(1)],
+    ]
     iSWAP = [
         [qi(1), qi(0), qi(0), qi(0)],
         [qi(0), qi(0), qi(0, 1), qi(0)],
         [qi(0), qi(0, 1), qi(0), qi(0)],
         [qi(0), qi(0), qi(0), qi(1)],
     ]
-    # Check det(iSWAP) = +1 (since 1 * (-i^2) * 1 = +1)!
-    M_conj = mat_mul(iSWAP, M)
-    G1_b, G2_b = makhlin_from_scaled_unitary(M_conj, 24)
-    # Also test CNOT @ iSWAP (det = -1) vs (I x Z) @ CNOT (det = +1!)
-    IZ_mat = mat_kron(I2, SZ)
-    C_ent = mat_mul(IZ_mat, CNOT)  # det = (-1)*(-1) = +1!
-    G1_c, G2_c = makhlin_from_scaled_unitary(mat_mul(C_ent, M), 24)
-    # Check that (G1_a, G2_a) = (0, 1) and one of Clifford shifts gives (1/9, 1/3)!
-    # Test all 4 entangling det=+1 Cliffords: iSWAP, C_ent, iSWAP @ C_ent, C_ent @ iSWAP
-    found_19_13 = False
+    S_ph = [[qi(1), qi(0)], [qi(0), qi(0, 1)]]
+    IS_mat = mat_kron(I2, S_ph)       # det = i^2 = -1
+    C_cnot = mat_mul(IS_mat, CNOT)    # det = (-1)*(-1) = +1
+    C_cz = mat_mul(IS_mat, CZ)        # det = (-1)*(-1) = +1
+    C_swap = mat_mul(IS_mat, SWAP)    # det = (-1)*(-1) = +1
+
+    expected = [
+        ("I", mat_eye(4), (f(0), f(0)), (f(1), f(0))),
+        ("IS*SWAP", C_swap, (f(0), f(0)), (f(-1), f(0))),
+        ("IS*CNOT", C_cnot, (f(1, 9), f(0)), (f(1, 3), f(0))),
+        ("IS*CZ", C_cz, (f(1, 9), f(0)), (f(1, 3), f(0))),
+        ("iSWAP", iSWAP, (f(-1, 9), f(0)), (f(-1, 3), f(0))),
+    ]
     orbit_invs = []
-    for nm, Cg in [
-        ("I", mat_eye(4)),
-        ("iSWAP", iSWAP),
-        ("IZ*CNOT", C_ent),
-        ("iSWAP*IZ*CNOT", mat_mul(iSWAP, C_ent)),
-        ("IZ*CNOT*iSWAP", mat_mul(C_ent, iSWAP)),
-    ]:
+    all_classes_ok = True
+    for nm, Cg, exp_g1, exp_g2 in expected:
         g1, g2 = makhlin_from_scaled_unitary(mat_mul(Cg, M), 24)
         orbit_invs.append((nm, str(g1[0]), str(g2[0])))
-        if g1 == (f(1, 9), f(0)) and g2 == (f(1, 3), f(0)):
-            found_19_13 = True
+        if g1 != exp_g1 or g2 != exp_g2:
+            all_classes_ok = False
     return {
         "id": "C09",
-        "name": "Exact Makhlin Clifford-orbit dichotomy: U_{15,9} (0,1) <-> Clifford-shifted (1/9, 1/3)",
-        "passed": (G1_a == (f(0), f(0)) and G2_a == (f(1), f(0)) and found_19_13),
+        "name": "Exact 4-class Makhlin Clifford-orbit hierarchy on Cl_2 U_{15,9} Cl_2: (0,1), (0,-1), (+1/9,+1/3), (-1/9,-1/3)",
+        "passed": (G1_a == (f(0), f(0)) and G2_a == (f(1), f(0)) and all_classes_ok),
         "orbit_invariants": orbit_invs,
     }
 
